@@ -12,6 +12,7 @@
 - [Decisões e escopo](decisoes-e-escopo.md) — registro de limites e escolhas vigentes.
 - [Riscos e decisões](riscos-e-decisoes.md) — riscos abertos e respostas.
 - [Plano de testes](plano-de-testes.md) — casos e observações para validação.
+- [Pacote de prova sonora](pacote-prova-sonora.md) — prova barata, anterior a assets/vozes finais, com critérios de ambiência, assinaturas da Eco, rádio, trem e captions.
 - [Validação e aceite](validacao-e-aceite.md) — critérios de conclusão e distinção entre QA e playtest.
 - [Publicação Steam](publicacao-steam.md) e [Demo Steam](DEMO-STEAM.md) — preparação de build e página.
 - [Protótipo interno](PROTOTIPO-INTERNO.md) — fatia de 10–15 minutos para validar o ciclo.
@@ -22,6 +23,8 @@
 - [Design da Demo](design-da-demo.md) — objetivo, fluxo, escopo, controles e uso da planta.
 - [Escopo e mapa](escopo-e-mapa.md) — recorte de conteúdo e relação com o mapa-mestre.
 - [Planta-mestre](PLANTA-MESTRA.md), [diagrama editável](PLANTA-MESTRA.mmd) e [anotação de blockout](PLANTA-MESTRA-BLOCKOUT-AMBIENTES.png).
+- [Direção canônica de terror, áudio e lore](direcao-terror-audio-lore.md) — guia vigente; a origem da Eco continua ambígua e exemplos de fala não são cânone.
+- [Proposta suplementar de áudio e lore](PROPOSTA-AUDIO-LORE.md) — rascunho não canônico, subordinado ao guia vigente.
 - [Revisão do Lead Game Designer](revisao-de-design.md) — última versão preservada byte a byte (SHA-256: `2a795ee7e199ba9009d54910521933c56d3a7979872d2039f912ff20b64b523e`). Separa o autopiloto histórico que chegou aos créditos, o reteste do harness com `E` (0/12 extrações) e a sessão de input manual parcial (CHEGADA concluída, rotina pendente, `E · Porta selada`, 0 mortes e 0 travamentos completos). O terminal inicial `arrival.exit → shift.terminal → apagão` deve ser esclarecido separadamente da extração; não presumir bug nem tratar como playtest humano. A revisão propõe melhorias de onboarding para validação em branch, sem afirmar implementação ou aprovação de escopo. Após 3/3 a fuga sudoeste via Sala de Espera não exige Sistemas/consoles. A discrepância `systemsDistributionComplete` será corrigida somente em branch separada e revisada antes de integração.
 - [Relatório parcial do CTO](QA-CTO-sessao-parcial.md) — cópia do anexo com o endereço da build omitido por privacidade; caminhos de capturas temporárias são históricos e não são anexos incluídos.
 - [Ideias priorizadas](ideias-priorizadas.md) — propostas para avaliação, não compromissos automáticos.

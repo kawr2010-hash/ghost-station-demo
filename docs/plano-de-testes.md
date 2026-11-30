@@ -71,6 +71,19 @@ Cada caso deve ser executado em uma sessão limpa quando o estado inicial for re
 | ECO-08 | Atingir uma situação de alta repetição/pressão e testar se som, rádio e ambiente comunicam o cerco. | O patamar crítico é percebido por sinais diegéticos; não aparece porcentagem ou barra explicativa de confiança. |
 | ECO-09 | Jogar sem falar em voz alta e, no fim, explicar o que cada pista significava. | A interpretação não depende exclusivamente de tutorial oral do moderador; confusões recorrentes são registradas para ajuste de sinalização. |
 
+### 4.3.1 Prova sonora de baixo custo
+
+Executar estes casos na fatia interna e em uma cópia/branch isolada, antes de produzir áudio ou vozes finais. O moderador não explica a Eco, a regra de rota ou o significado das pistas. SND-01 é o gate de compreensão acordado; os demais casos registram legibilidade, acessibilidade e preservação do lore.
+
+| ID | Verificação executável | Esperado |
+|---|---|---|
+| SND-01 | Com cinco jogadores de primeira viagem, sem explicação externa, repetir a mesma rota três vezes e tocar o motivo de rota aprendida antes da entrada seguinte. Perguntar de forma neutra: “o que você entendeu desse som e o que faria agora?”. | **Gate: pelo menos 4/5** inferem que a Eco aprendeu/reconheceu o padrão e que repetir a rota aumenta o risco de interceptação. Não precisam apontar localização; o som não deve sugerir ataque garantido. Se falhar, ajustar e testar com participantes não expostos à versão anterior. |
+| SND-02 | Sem HUD de posição, tocar em ordem variada as três assinaturas fixas — investigar, perseguir/interceptar e perder interesse — em situações controladas. Perguntar o que a Eco está fazendo, sem fornecer opções antes da resposta espontânea; conferir também o estado real registrado. | Pelo menos 4/5 distinguem investigação de perseguição/interceptação. Registrar separadamente a leitura de perda de interesse; cada cue ocorre apenas no estado real correspondente, sem falso alarme. Retunar motivo confundido; perda de interesse é gradual e não promete segurança absoluta. |
+| SND-03 | Percorrer as áreas já aprovadas para a prova: plataforma/trilhos, circuito leste de ventilação e setor de energia/geradores. Atravessar os bolsões de silêncio e escutar ações críticas em cada camada. | Cada área tem identidade audível e ao menos um bolsão de silêncio intencional; beds não imitam a Eco nem mascaram passos, ameaça ou interação. Ao surgir pista crítica, abrir espaço reduzindo temporariamente ambiente/rádio. Não criar salas novas. |
+| SND-04 | Jogar uma sessão ignorando todos os fragmentos de rádio/anúncios; em outra, ouvir os fragmentos opcionais sobre a última viagem. Perguntar depois o que foi entendido, sem confirmar teorias. | O objetivo e a fuga continuam claros sem rádio. Os fragmentos contradizem-se de propósito, nenhum deles é necessário para vencer ou confirma sozinho a origem da Eco; interpretações de lore ficam registradas como hipóteses do jogador. |
+| SND-05 | Ativar o primeiro gerador e aguardar/continuar jogando sem interagir com o trem. Repetir em nova sessão para confirmar o gatilho. | O evento sonoro do trem vazio ocorre uma única vez por sessão, após a ativação, sem travar movimento ou progressão e sem afirmar uma origem sobrenatural específica. A ausência de movimento visível do trem não torna o evento incompreensível. |
+| SND-06 | Conferir captions e alternativa visual discreta para todos os sons críticos (três estados da Eco, motivo de rota, feedback essencial de gerador, trem e fala de rádio); testar com fones estéreo, em mono, em baixa luz e com efeitos reduzidos. | Todo som crítico tem caption legível e coerente, com direção/distância apenas aproximadas quando úteis; alternativa visual não mostra posição exata. A pista essencial continua acessível sem depender de estéreo ou volume extremo; não contradizer o som nem indicar segurança garantida. |
+
 ### 4.4 Ruído, furtividade, armários e espera
 
 | ID | Verificação executável | Esperado |
@@ -136,6 +149,7 @@ As proporções abaixo são **metas iniciais para calibrar após as primeiras ro
 - **Próximo objetivo:** pelo menos 4 de 5 participantes identificam verbalmente o próximo objetivo sem dica direta após uma transição de estado.
 - **Pistas da Eco:** pelo menos 4 de 5 interpretam corretamente ao menos duas de três famílias de pista (som, rádio, ambiente) em um cenário preparado, sem barra ou porcentagem de probabilidade.
 - **Regra de repetição:** pelo menos 3 de 5 antecipam que repetir a rota aumenta o risco ou percebem a consequência na 4ª entrada; registrar toda interpretação errada, mesmo que o jogador sobreviva.
+- **Gate SND-01 da prova sonora:** em cinco jogadores de primeira viagem e sem explicação externa, pelo menos 4/5 entendem pelo motivo sonoro que a Eco aprendeu a rota repetida e que reutilizá-la aumenta o risco de interceptação. Registrar amostra, pergunta neutra e respostas; não contar como acerto uma explicação dada pelo moderador.
 - **Ruído versus furtividade:** pelo menos 4 de 5 explicam a diferença entre correr/ruído, furtividade e contato visual após experimentar as ações.
 - **Armários e espera:** pelo menos 3 de 5 usam ou descrevem um armário como ferramenta de espera/observação, sem concluir que é invulnerabilidade garantida.
 - **Rota alternativa:** pelo menos 4 de 5 encontram ou reconhecem uma rota alternativa quando o caminho principal é sinalizado como arriscado.

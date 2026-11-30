@@ -23,7 +23,7 @@ As ordens abaixo refletem as decisões atuais. Nenhum grupo deve tratar o gate d
 ## Level Art e Áudio
 
 - Propor marcos visuais e sinalização diegética para objetivo, bloqueios, energia e retorno à saída.
-- Preparar vocabulário de áudio/radio para localização e intenção aproximada da Eco.
+- Executar primeiro a [prova sonora de baixo custo](pacote-prova-sonora.md), em cópia interna e antes de assets/vozes finais: ambiência por ala com bolsões de silêncio; três assinaturas fixas da Eco; motivo sonoro de rota repetida; fragmentos opcionais e contraditórios de rádio/anúncios; evento do trem vazio após ativar gerador; captions para sons críticos. Usar material provisório interno, sem contratação/gasto, sem posição exata no HUD e sem resolver a origem da Eco.
 - Manter a rota alternativa perceptível, mas não sinalizada como rota sempre segura.
 - Priorizar legibilidade e desempenho antes de acabamento de áreas que não entram na fatia.
 
@@ -31,6 +31,7 @@ As ordens abaixo refletem as decisões atuais. Nenhum grupo deve tratar o gate d
 
 - Executar primeiro o protótipo interno em sessões curtas e registrar observações, sem ensinar a solução antes da tentativa.
 - Testar controles, compreensão do objetivo, leitura da Eco, custo de ruído, esconderijos, rota alternativa, bloqueios e saída.
+- Rodar os casos SND-01–06 do plano de testes com cinco participantes de primeira viagem; para o gate principal, pelo menos 4/5 devem entender sem explicação externa que a Eco aprendeu a rota repetida e que repeti-la aumenta risco de interceptação. Registrar respostas literais, captions, confusões e limitações da amostra.
 - Separar falha de design, bug e falta de instrução; reportar severidade, passos de reprodução e impacto.
 - LD registra o relato parcial; CTO reproduziu aviso de posição presa partindo do W4 junto à barreira da Entrada e recuperou a sessão via Esc e clique em “Desencravar”. Continuar a investigação e a tentativa de concluir o posto em cópia isolada. O resultado é input manual automatizado, não playtest humano; não houve travamento completo nem código alterado.
 - Recomendar avançar à Demo pública apenas se os critérios iniciais do plano de testes forem atendidos e não houver bloqueadores críticos.
