@@ -51,7 +51,7 @@ A isca sonora e a ancoragem da Eco são os momentos mais originais do GDD. Devem
 
 ## Controles e apresentação
 
-A versão atual do código e a tela “Como Jogar” já adotam o conjunto aprovado pelo designer: WASD/setas, Shift, Q, E universal, L/R, 1–5 e Esc. Essa é a única tabela de comandos que deve aparecer na tela principal de controles. Verificar também prompts contextuais, tutorial, README, captura de trailer e eventual pacote Unity antes de congelar.
+O conjunto aprovado para todos os comandos é WASD/setas para mover, Shift para correr, Q para agachar, E como interação universal, L/R para alternar lanterna/rádio, 1–5 para inventário e Esc para pausar. A tela “Como Jogar” da build ainda mostra F e V; tratar isso como divergência de UI a corrigir na cópia/branch antes da Demo. Remover F/V/K/C dos mapas e prompts, e auditar também tutorial, README e materiais de captura antes de congelar.
 
 O texto atual está em português europeu. Para este público e para a primeira validação local, recomendo revisão completa em português brasileiro, sem mudar nomes próprios nem o tom de terror. Depois, decidir se inglês entra já na demo ou em uma etapa posterior.
 
