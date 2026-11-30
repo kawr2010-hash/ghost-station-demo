@@ -15,7 +15,7 @@ Este é o **único guia canônico** de terror, áudio e lore. [A proposta de áu
 - **[GDD]** O jogador pode criar uma isca sonora e esconder-se para observar a investigação da Eco. Corrida e outros ruídos podem revelar a presença do jogador.
 - **[GDD]** A Demo ampla trabalha com três geradores em setores diferentes. Cada ativação produz ruído importante; após os três, a fuga segue pela saída sudoeste/Sala de Espera.
 - **[GDD e decisões do projeto]** O relógio, os sinais do ambiente e o rádio servem à leitura do perigo. A Eco não deve ganhar um marcador de posição exata na HUD.
-- **[Não definido pelo GDD]** O GDD não explica a origem, a natureza ou a biografia da Eco. Nenhuma hipótese sobrenatural, tecnológica ou humana deve ser apresentada como resposta oficial.
+- **[Limite factual do GDD]** O GDD não estabelece câmeras específicas nem um horário narrativo como 02:17; também não explica a origem, a natureza ou a biografia da Eco. Esses elementos não devem ser apresentados como fatos do GDD.
 
 ### Direção acordada para esta revisão
 
@@ -29,13 +29,16 @@ Este é o **único guia canônico** de terror, áudio e lore. [A proposta de áu
 - **[Acordado] Legendas para sinais importantes:** captions devem identificar o tipo de cue e, quando útil, direção/distância aproximadas; nunca revelar a posição exata da Eco.
 - **[Acordado] Validar em fones e em mono:** a experiência precisa continuar justa nos dois casos, sem depender exclusivamente de estéreo.
 - **[Acordado] Narrativa pode confundir; sobrevivência, não:** nenhuma instrução necessária, condição de objetivo ou pista crítica de risco fica escondida em anúncio/registro opcional.
+- **[Decisão de grupo para a Demo — proposta narrativa a testar, não fato do GDD]** Usar um anúncio de abertura e fazê-lo retornar perto da fuga. O trem visível deve continuar parado, em contraste com a fala “o trem já partiu”; na reaparição, a fala permanece a mesma e mudam apenas a pausa e/ou o ruído.
+- **[Acordado para a Demo]** A gravação identificada como 02:17 é opcional e não se conecta a mecânicas, objetivos, estados da Eco ou condições de sobrevivência.
+- **[A validar — textos não canônicos]** Os três textos — anúncio de abertura, reaparição e gravação 02:17 — permanecem rascunhos não canônicos até o teste de tom. Captions devem corresponder fielmente à fala audível, sem completar ou alterar o que não se ouve.
 - **[Acordado] Escopo e custo enxutos:** manter a Eco como ameaça principal, reutilizar recursos/sons existentes e prototipar com placeholders quando necessário. Sem contratação, gasto, compra de assets ou novo sistema paralelo aprovados.
 
 ### Ideias que continuam propostas, não cânone
 
 - **[A validar]** Timbres exatos, ritmo, volume, assinatura de cada sala, desenho de um cue de rota reconhecida e processamento espacial. O princípio é estável; a implementação sonora ainda deve ser testada.
 - **[A validar]** Quais anúncios, registros, vozes, personagens e contradições entram na Demo. Os exemplos das propostas não são falas canônicas por si só.
-- **[Não canônico até aprovação narrativa]** Plataforma 9 às 03:00, câmera quatro, Lucas, Passageira, sala inexistente, voz no armário e qualquer explicação para o blecaute ou para a Eco. Só usar o que já estiver aprovado no roteiro atual; não acrescentar esses fatos ao cânone com base em uma proposta.
+- **[Não canônico até teste/aprovação narrativa]** Qualquer câmera específica (inclusive câmera quatro), horário narrativo específico (inclusive 02:17 ou 03:00), Plataforma 9, Lucas, Passageira, sala inexistente, voz no armário e qualquer explicação para o blecaute ou para a Eco. São propostas, não fatos estabelecidos pelo GDD; não acrescentá-las ao cânone por aparecerem numa proposta.
 - **[A validar]** Opções de volume separadas, tratamento visual alternativo e intensidade de sustos devem ser conferidos na interface real antes de serem anunciados como recursos disponíveis.
 
 ## Direção de áudio
