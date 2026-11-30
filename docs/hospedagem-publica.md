@@ -14,9 +14,13 @@ Limites publicados: site até **1 GB**, limite suave de **100 GB de transferênc
 
 ## Estado desta preparação
 
-O repositório está público desde **2026-11-30 13:36:44 BRT (UTC−03:00)**, confirmado no commit `c8581bd`. A configuração de Pages ainda não existe e nenhum build do jogo foi publicado. O workflow manual está preparado, mas não foi executado: aguardar o CTO concluir e documentar um playthrough interativo até objetivo/extração e revisar o resultado.
+O repositório foi confirmado público em **2026-11-30 13:36:44 BRT (UTC−03:00)** no commit `c8581bd`, voltou temporariamente a privado às **13:45:23 BRT** para conter a exposição de um endereço de autoria e foi reaberto às **13:46:52 BRT**, após o proprietário aceitá-la expressamente. A configuração de Pages ainda não existe e nenhum novo build do jogo foi publicado nesta tarefa. O workflow manual está preparado, mas não foi executado: aguardar o CTO concluir e documentar um playthrough interativo até objetivo/extração e revisar o resultado.
 
-Depois dessa revisão, publicar somente a build estática da baseline não modificada, verificar o endereço e registrar a hora efetiva de publicação. Programar a reversão para privado seis meses após a publicação do jogo; até lá, manter o repositório público e o Pages ativo. O host não garante esse prazo: a disponibilidade depende de manter o repositório público, Pages habilitado e o workflow acessível. O endereço exato do jogo será enviado somente por mensagem privada; a documentação consultada não exige etapa nem URL de claim.
+Há uma **build web anterior já acessível publicamente**, verificada por HTTP e navegador em 2026-11-30. Seu endereço foi reportado em privado; não foi criada nem republicada aqui. Os nomes de assets diferem dos da build local verificada, portanto a equivalência exata com o snapshot não está estabelecida. Não foram confirmados o prazo de disponibilidade, custo, necessidade de claim ou controle dessa hospedagem anterior; não presumir seis meses nem que ela possa ser retirada por este workflow. O CTO reportou tentativa parcial nela, sem conclusão de rotina nem extração.
+
+Depois da revisão e dos testes, decidir se a hospedagem existente já atende ao pedido antes de criar outra; caso se use Pages, publicar somente o recorte autorizado, verificar o endereço e registrar a hora efetiva. O host não garante seis meses: a disponibilidade depende de manter o repositório público e o Pages habilitado, além dos limites do serviço. Um site Pages publicado após o repositório não poderá necessariamente permanecer acessível por seis meses completos se depender dele e o repositório for revertido antes. Resolver essa dependência antes de publicar, sem prometer seis meses. O endereço do jogo e qualquer claim devem ser informados somente em mensagem privada.
+
+O agendamento de reversão foi atualizado e está ativo para **2027-05-30 13:46:52 BRT**, seis meses após a reabertura confirmada. O prazo do futuro jogo é separado, contado da publicação efetiva; o modo de execução registrado é `ask_user`, então não prometer conclusão sem eventual interação e verificação.
 
 ## Fontes oficiais
 

@@ -14,6 +14,7 @@ As ordens abaixo refletem as decisões atuais. Nenhum grupo deve tratar o gate d
 
 - Depois que o snapshot e o pacote estiverem preservados/sincronizados no remoto, abrir branch separada para fazer 3/3 geradores liberarem a fuga sudoeste via Sala de Espera sem exigir Sala dos Sistemas nem os três consoles; a dependência `systemsDistributionComplete` atual é discrepância de fluxo aprovada para correção, não bug.
 - Validar fuga sem entrar em Sistemas/usar consoles, documentar testes e regressão e solicitar revisão antes de integrar. Não editar a baseline nem misturar a branch na publicação corrente.
+- Investigar em separado a condição inicial `arrival.exit → shift.terminal → apagão`: após CHEGADA, o prompt “E · Porta selada” permaneceu e não se alcançou o terminal de rotina. Confirmar rota e condição esperada antes de classificar; o GDD não a especifica. Não confundir essa etapa com a regra de extração após 3/3.
 - Especificar a Eco por estados/pistas compreensíveis: investigação de ruído, busca, perda de interesse e perseguição.
 - Garantir que a adaptação responda a padrões sem teletransporte, detecção injusta ou previsões impossíveis de ler.
 - Definir telemetria mínima para repetições de rota, ruído, uso de esconderijo e leitura de pistas.
@@ -31,7 +32,7 @@ As ordens abaixo refletem as decisões atuais. Nenhum grupo deve tratar o gate d
 - Executar primeiro o protótipo interno em sessões curtas e registrar observações, sem ensinar a solução antes da tentativa.
 - Testar controles, compreensão do objetivo, leitura da Eco, custo de ruído, esconderijos, rota alternativa, bloqueios e saída.
 - Separar falha de design, bug e falta de instrução; reportar severidade, passos de reprodução e impacto.
-- LD registra o relato de smoke test parcial perto do armário; CTO tenta reproduzir em cópia isolada com posição e ações exatas, testa Esc/“Desencravar” e tenta concluir o objetivo do posto. Até a reprodução, manter como observação aberta, não playtest humano/falha confirmada; baseline intacta.
+- LD registra o relato parcial; CTO reproduziu aviso de posição presa partindo do W4 junto à barreira da Entrada e recuperou a sessão via Esc e clique em “Desencravar”. Continuar a investigação e a tentativa de concluir o posto em cópia isolada. O resultado é input manual automatizado, não playtest humano; não houve travamento completo nem código alterado.
 - Recomendar avançar à Demo pública apenas se os critérios iniciais do plano de testes forem atendidos e não houver bloqueadores críticos.
 
 ## Produção e Release
