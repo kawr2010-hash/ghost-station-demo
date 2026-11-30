@@ -26,9 +26,9 @@ Já `src/game/level.ts` implementa outra topologia: Entrada/Elevador, um corredo
 | Gerador 3 | Sudoeste, perto da saída | `genC` fica na Ventilação, no oeste/centro. |
 | Malha | Praça, Bilheteria, lojas, Sala de Espera, Som, Servidores e Armazém conectam alas e alternativas | O código usa Entrada, corredor longitudinal, Segurança, Pátio, Ventilação, Energia e Sistemas; vários nós da planta não existem como salas jogáveis explícitas. |
 | Ordem | Três objetivos em alas distintas, sem ordem obrigatória | A lista da missão mostra A/B/C, mas o estado de missão aceita objetivos separados. Confirmar em playtest a liberdade percebida e o efeito da exigência extra de ferramenta em `genA`. |
-| Extração e Sistemas | Saída no sudoeste, via Sala de Espera, após os três geradores | Depois dos três geradores, a demo obtém chave, exige Sala dos Sistemas e três consolas, inicia perseguição e termina na saída próxima da Entrada. O GDD descreve a Sala dos Sistemas como setor de suporte/progressão, mas não a define como requisito final. |
+| Extração e Sistemas | Saída no sudoeste, via Sala de Espera, após os três geradores; Sistemas e consoles são opcionais na Demo | A build atual obtém uma chave após os três geradores, exige Sala dos Sistemas e três consolas, inicia perseguição e termina na saída próxima da Entrada. |
 
-**Implicação:** preservar a intenção do mapa-mestre ao revisar level design; não alterar a build atual por inferência. Se a equipe optar por manter a Sala dos Sistemas e as consolas como etapa obrigatória, registrar essa ampliação no GDD e atualizar o mapa/fluxo. Se não houver essa decisão, a condição de fuga proposta pelo GDD é: concluir os três geradores e alcançar a saída sudoeste.
+**Implicação:** a decisão está fechada: os três geradores liberam a fuga sudoeste pela Sala de Espera; Sala dos Sistemas e consoles não são requisito. A dependência atual de `systemsDistributionComplete` é uma divergência de fluxo a corrigir numa cópia/branch, sem alterar a baseline. A rota não deve ser descrita como mapa desconectado.
 
 ## O que preservar e o que simplificar
 
@@ -36,8 +36,8 @@ Já `src/game/level.ts` implementa outra topologia: Entrada/Elevador, um corredo
 - **Protótipo interno:** um gerador pode isolar o teste da leitura da Eco por 10–15 minutos; isso não substitui a validação das três alas da Demo Steam.
 - **Duração ainda é hipótese:** 20–30 minutos é a meta atual para playtest, não uma duração validada. O GDD indica 50–90 minutos; cronometrem primeiras partidas e ajustem comprimento de corredores/conteúdo lateral sem cortar geradores antes de congelar o escopo.
 - **Execução automatizada em WebGL2:** o autopiloto chegou aos créditos em 5 min 55 s, com 6 mortes, 7 perseguições e um travamento breve; não houve softlock nem uso do botão de desencravar. Isso demonstra conclusão automatizada, não duração de iniciante ou clareza das pistas. O teste marcou ~2,7 FPS em 800×450 com SwiftShader, então não valida desempenho em GPU real.
-- **Alinhar documentos de produção:** `docs/DEMO-STEAM.md`, `docs/escopo-e-mapa.md` e `docs/riscos-e-decisoes.md` ainda indicam um gerador para a versão pública; atualizar todos para refletir três geradores e fuga sudoeste.
-- **Manter em aberto, não presumir:** a Sala dos Sistemas pode continuar como conteúdo de suporte, investigação ou expansão; só deve bloquear o final se a equipe aprovar e documentar essa condição.
+- **Documentos de produção:** `docs/DEMO-STEAM.md`, `docs/escopo-e-mapa.md` e `docs/riscos-e-decisoes.md` já registram três geradores e fuga sudoeste; manter essa direção consistente.
+- **Sala dos Sistemas e consoles:** opcionais na Demo, não bloqueiam a fuga. A build atual exige `systemsDistributionComplete`; corrigir essa divergência numa cópia/branch e testar que 3/3 libera a saída sudoeste.
 - **Preservar com limites:** relógio e pouca informação na HUD; ensinar a observar sem revelar um mapa completo da IA.
 - **Simplificar na primeira fatia:** deixar a Eco como ameaça principal. As outras entidades e sistemas paralelos só entram se ajudarem o jogador a entender a proposta central.
 
@@ -64,9 +64,9 @@ O texto atual está em português europeu. Para este público e para a primeira 
 5. Dar à estação identidade de metrô: sinalização de plataformas, mapas de linha incompletos, anúncios interrompidos, numeração de setores e sons espaciais diferentes por ala.
 6. Validar leitura de som para jogadores sem áudio: legendas direcionais opcionais, ícones e configurações para brilho, movimento de câmera e volume.
 
-## Decisão recomendada para a equipe
+## Decisão registrada para a equipe
 
-Manter intacto o baseline atual e usar a planta enviada como **mapa-mestre**. A direção da Demo Steam está definida como três geradores sem ordem obrigatória e fuga sudoeste; um gerador é apenas para o protótipo interno de 10–15 minutos. Antes de congelar o corte público, medir em playtest humano se a meta de 20–30 minutos funciona frente aos 50–90 minutos do GDD, confirmar caminhos alternativos e decidir se a Sala dos Sistemas é opcional ou obrigatória. Atualizar os documentos de produção que ainda contradizem a decisão. O fluxo automatizado que chega aos créditos não substitui o playtest de primeira viagem.
+Manter intacto o baseline atual e usar a planta enviada como **mapa-mestre**. A Demo Steam tem três geradores sem ordem obrigatória e fuga sudoeste pela Sala de Espera; um gerador fica só no protótipo interno de 10–15 minutos. Sistemas e consoles são opcionais. A próxima correção de fluxo deve acontecer numa cópia/branch: três geradores liberam a extração sudoeste. Antes de congelar o corte público, medir em playtest humano a meta de 20–30 minutos frente aos 50–90 minutos do GDD, e confirmar caminhos alternativos. O fluxo automatizado que chega aos créditos não substitui o playtest de primeira viagem.
 
 ## Fontes e evidências
 
