@@ -52,4 +52,4 @@ Typecheck e testes automatizados verificam regras e progressão, mas **não subs
 
 - [Direção canônica de terror, áudio e lore](https://github.com/kawr2010-hash/ghost-station-demo/blob/0998cf5/docs/direcao-terror-audio-lore.md)
 - [Rascunho suplementar não canônico](https://github.com/kawr2010-hash/ghost-station-demo/blob/0998cf5/docs/PROPOSTA-AUDIO-LORE.md)
-- [Pacote de prova sonora](https://github.com/kawr2010-hash/ghost-station-demo/blob/f54f9ff/docs/pacote-prova-sonora.md)
+- [Pacote de prova sonora](https://github.com/kawr2010-hash/ghost-station-demo/blob/38a31aba77a853016e47635bdb8c23eebd312d15/docs/pacote-prova-sonora.md)
