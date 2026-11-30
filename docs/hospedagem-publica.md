@@ -14,7 +14,9 @@ Limites publicados: site até **1 GB**, limite suave de **100 GB de transferênc
 
 ## Estado desta preparação
 
-Após concluir os testes e sincronizar os documentos/snapshot, publicar somente a build estática pela workflow manual e verificar a URL. A publicação será do estado atual não modificado do jogo, não de uma Demo Steam aprovada. Se a hospedagem gratuita não puder garantir seis meses — como a documentação não garante — comunicar isso claramente. Nenhuma URL de claim existe para enviar; o endereço público do jogo será o link de Pages.
+O repositório está público desde **2026-11-30 13:36:44 BRT (UTC−03:00)**, confirmado no commit `c8581bd`. A configuração de Pages ainda não existe e nenhum build do jogo foi publicado. O workflow manual está preparado, mas não foi executado: aguardar o CTO concluir e documentar um playthrough interativo até objetivo/extração e revisar o resultado.
+
+Depois dessa revisão, publicar somente a build estática da baseline não modificada, verificar o endereço e registrar a hora efetiva de publicação. Programar a reversão para privado seis meses após a publicação do jogo; até lá, manter o repositório público e o Pages ativo. O host não garante esse prazo: a disponibilidade depende de manter o repositório público, Pages habilitado e o workflow acessível. O endereço exato do jogo será enviado somente por mensagem privada; a documentação consultada não exige etapa nem URL de claim.
 
 ## Fontes oficiais
 
