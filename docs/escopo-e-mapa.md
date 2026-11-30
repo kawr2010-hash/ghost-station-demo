@@ -1,59 +1,53 @@
 # Escopo e leitura da planta
 
-## O que a Demo precisa provar
+## Estado da baseline e propósito do mapa
 
-A primeira Demo não precisa provar toda a estação; precisa provar que **ler a Eco e manipular seu foco é divertido, tenso e compreensível**. A promessa pública é uma sessão curta de 10–15 minutos com um objetivo claro e uma conclusão.
+A build web jogável atual usa Three.js/Vite, mas sua topologia **ainda não segue a planta desenhada**. A planta original é o alvo de revisão do Level Design e o mapa-mestre para expansão; não é uma descrição do mapa atual. O blockout anotado em [`blockout-proposto.md`](blockout-proposto.md) é uma hipótese visual não aprovada.
 
-### Dentro do primeiro recorte
+Um playthrough automatizado em Chromium 151/WebGL2 ativo abriu título/objetivo, aceitou W e percorreu três geradores, três consoles, perseguições e extração, chegando aos créditos em 5min55s. Observou 6 mortes, 7 perseguições e 1 travamento breve, sem softlock/desencravar; sem erro fatal de JS. O 403 externo do Amplitude não teve impacto. A 800×450, SwiftShader marcou ~2,7 FPS por software, não GPU física. O percurso não comprova clareza/duração humana; comparar a topologia com GDD/planta e fazer playtest humano seguem pendentes. Ver [registro completo](playthrough-automatizado.md).
 
-- Uma partida single-player em primeira pessoa.
-- Um gerador ativo (Gerador 1), com ativação barulhenta e consequência perceptível.
-- Um objetivo macro: restabelecer energia e escapar.
-- Eco com estados determinísticos e sinais observáveis de aproximação, busca e resfriamento.
-- Um esconderijo, uma isca de ruído e uma rota alternativa que demonstrem o contra-jogo.
-- Quatro conjuntos jogáveis: **Sala de Serviço**, **Sala de Som/Gerador 1**, **Ventilação/Segurança**, **Sala de Espera/Saída**.
-- A **Praça de Alimentação** como cruzamento curto e exposto, não como uma ala com lojas abertas.
-- A **Plataforma dos Trens** como marco visual à distância; não é um espaço explorável nesta Demo.
-- Seed fixa nos testes de sistema e de balanceamento; aleatoriedade só depois que o ciclo estiver validado.
+## Durações e marcos
 
-### Fora do primeiro recorte
+| Escopo | Alvo | Status |
+|---|---:|---|
+| Protótipo interno | 10–15 min | Primeiro alvo para validar o ciclo; escopo formal de um gerador. |
+| Demo pública Steam | 20–30 min | Escopo formal: três geradores e fuga sudoeste. Duração é hipótese a medir por playtest humano; ainda não há build Steam confirmada. |
+| GDD original | 50–90 min; acima de 2 h é alerta | Referência de ritmo da visão ampliada original. Não é critério simultâneo de aceite da Demo curta. |
 
-Geradores 2 e 3; alas completas de Sistemas/Servidores, Armazém, Bilheteria, Lojinhas, Sala de Espera expandida e Plataforma; partidas de 50–90 minutos; conteúdo narrativo colecionável extenso; IA probabilística avançada que seja difícil de depurar; geração aleatória de objetivo que impeça reproduzir bugs; contratação externa. Esses itens podem voltar ao plano após evidência de que o ciclo curto funciona.
+A diferença entre esses tempos precisa ser reconciliada com playtest e comparação de conteúdo. Ver [`ritmo-e-duracao.md`](ritmo-e-duracao.md).
 
-## Fluxo proposto
+## Energia: referência do GDD
 
-1. **Começo — Sala de Serviço:** aprender movimento, interação e observar o relógio; saída bloqueada.
-2. **Ida — Sala de Som/Gerador 1:** ouvir a Eco, criar uma isca controlada ou escolher uma passagem silenciosa; reativar o único gerador.
-3. **Volta — escolha sob pressão:** após o ruído do gerador, a Praça oferece um atalho mais curto e exposto; Ventilação/Segurança oferece o contorno recomendado, mais protegido.
-4. **Final — Sala de Espera/Saída:** atravessar a última porta e encerrar a Demo. O objetivo e a condição de conclusão devem ser inequívocos.
+O GDD descreve a energia da **estação** como progressão por três geradores em extremidades distintas. Podem ser ativados em qualquer ordem; cada gerador conta uma vez; o estado progride de 0/3 a 3/3; ao chegar a 3/3, a estação recupera energia e a saída sudoeste libera. Cada ativação gera ruído crítico. Energia não é bateria consumível do jogador, e a Sala dos Sistemas não é um pré-requisito de fuga no GDD.
 
-O grafo abaixo é uma **proposta de greybox**, não um redesenho definitivo da planta. Ele preserva a rota curta sugerida pela direção criativa e deixa explícita a bifurcação de risco.
+Isso é referência de design para o mapa-mestre, não afirmação de implementação na build atual. Direção/Produção decidiu formalmente três geradores e fuga sudoeste para a futura Demo Steam; o protótipo interno terá um gerador. Não reduzir a Demo a um gerador por inferência silenciosa.
 
-```mermaid
-flowchart LR
-    S["Sala de Serviço<br/>spawn e tutorial"] --> G["Sala de Som / Gerador 1<br/>isca + objetivo único"]
-    G -->|"atalho: curto e exposto"| P{"Praça de Alimentação<br/>nó de tensão"}
-    G -->|"contorno: cobertura"| V["Ventilação / Segurança<br/>rota alternativa"]
-    P --> V
-    V --> X["Sala de Espera / Saída<br/>final"]
-    P -. "vista / orientação" .-> T["Plataforma dos Trens<br/>marco visual, bloqueada"]
-    B["Outras alas do GDD<br/>fechadas nesta Demo"] -. "expansão futura" .-> P
-```
+A revisão do Lead reafirma três geradores como intenção do jogo completo/mapa-mestre; escopos anteriores sugeriram um para a Demo Steam. A alternativa pública de um foi substituída pela decisão formal de três. A comparação da topologia e um playtest humano ainda devem medir a duração e confrontar a hipótese de 20–30 min com os 50–90 min do GDD.
 
-## Regras para não deixar o mapa crescer
+## Leitura da planta original
 
-- Toda sala aberta deve ensinar, testar ou concluir um elemento do ciclo. Se não tiver função, vira porta fechada, vista ou conteúdo futuro.
-- A Plataforma pode impressionar pela silhueta do vagão, luzes e profundidade; não precisa ser atravessável para cumprir a função de orientação.
-- A Praça deve gerar decisão espacial (atalho exposto versus contorno), não virar um segundo nível.
-- Portas fechadas precisam indicar de modo legível que estão trancadas e não sugerir falsamente um caminho obrigatório.
-- Não colocar itens colecionáveis ou ramais sem saída se alongarem o percurso sem aprofundar a leitura da Eco.
-- A rota de retorno deve ser distinta da ida o bastante para testar a quebra de hábito, mas simples o bastante para caber em 10–15 minutos.
+A malha é assimétrica, com loops e alas de função distinta. Elementos de referência: Sala de Serviço e Saída no sul; Gerador 3 a sudoeste; Gerador 1, Sala de Som e Ventilação no sudeste; Gerador 2 e servidores no noroeste; Plataforma dos Trens no eixo central-norte; Praça de Alimentação no centro; Bilheteria e comércio a oeste; Segurança, Ventilação e Armazém a leste; Sala dos Sistemas ao norte.
 
-## Controle de duração
+A planta deve orientar revisão de adjacências, loops, marcos, cobertura, portas e rotas de retorno. Não abrir todas as áreas automaticamente: o recorte é uma decisão posterior baseada em playtest.
 
-Alvo de playtest: Demo pública concluída em 10–15 minutos por quem está vendo o ciclo pela primeira vez. Se o teste ficar mais longo, primeiro simplificar deslocamentos, clarificar o objetivo e reduzir fricção; **não adicionar salas** para acomodar a duração antiga do GDD. Repetições e sessões de 20–30 minutos ficam para validação interna.
+## Blockout compacto: hipótese a validar
 
-## Referências-fonte
+A imagem revisada de [`blockout-proposto.md`](blockout-proposto.md) apresenta Serviço → Som/Gerador 1 → uma bifurcação Praça (atalho exposto) versus Ventilação/Segurança (contorno) → Espera/Saída. A proposta trata a Plataforma como marco visual bloqueado.
 
-- [GDD original](../reference/ghost-station-gdd.pdf): visão ampliada, IA, controles descritos no documento, topologia e régua de tempo antiga.
-- [Planta desenhada](../reference/ghost-station-map-original.jpg): adjacências e nomes dos espaços que inspiram o grafo compacto.
+A conexão direta **Gerador 1 → Praça** desenhada é hipotética e não consta da planta original; precisa de validação em greybox e de confirmação de portas/proporções. Se não fizer sentido, refazer a bifurcação com conexões presentes na planta. Não aprovar a arte nem alterar código nesta etapa.
+
+## Regras de revisão
+
+- Design/Level Design deve confirmar todas as adjacências propostas sobre a planta original, começando pelo conector Gerador 1–Praça.
+- QA deve verificar conectividade, loops, distribuição de itens, rotas de retorno e ausência de softlock em ordens variáveis de geradores.
+- Uma única rota alternativa precisa oferecer escolha real de risco/tempo/cobertura; não deve ser apresentada como sempre segura.
+- Portas fechadas e ramais sem saída precisam comunicar intenção e não parecer colisão ou conteúdo faltante.
+- O escopo público de três geradores e fuga sudoeste está decidido; o playtest humano mede clareza e duração e a comparação com o GDD/planta valida o recorte espacial, não o número de geradores.
+- Nenhuma alteração de código ou migração de engine faz parte desta etapa.
+
+## Referências
+
+- [GDD original](../reference/ghost-station-gdd.pdf)
+- [Planta desenhada original](../reference/ghost-station-map-original.jpg)
+- [Blockout proposto, não aprovado](blockout-proposto.md)
+- [Estado da baseline web](estado-da-baseline-web.md)

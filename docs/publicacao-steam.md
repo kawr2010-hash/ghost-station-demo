@@ -2,6 +2,8 @@
 
 Este é um checklist de coordenação, não uma garantia de aprovação ou data. A página e a build pública dependem do acesso e do fluxo real do Steamworks.
 
+**Status:** a baseline atual é uma build web jogável; não há build Steam confirmada nem publicação aprovada. A decisão formal da futura Demo é três geradores e fuga sudoeste; o protótipo interno usa um gerador. 20–30 minutos é hipótese a medir em playtest humano e comparar com a referência de 50–90 minutos do GDD. O playthrough automatizado de 5min55s não valida duração humana nem prontidão Steam.
+
 ## Antes de montar a candidata
 
 - [ ] Confirmar quem tem acesso Steamworks e quem pode publicar builds/página.
@@ -24,4 +26,4 @@ Este é um checklist de coordenação, não uma garantia de aprovação ou data.
 
 ## Gate de publicação
 
-A produção só recomenda tornar a Demo pública quando M5/M6 estiverem aprovados, o build de teste tiver sido validado no fluxo Steamworks e os requisitos externos estiverem confirmados. Revisão, configuração de conta e disponibilidade de recursos da plataforma são dependências fora do controle do cronograma de desenvolvimento; reservar margem e comunicar qualquer bloqueio cedo.
+A produção só recomenda tornar a Demo pública depois de playtests humanos da versão de três geradores, duração/clareza avaliadas contra a hipótese de 20–30 minutos e o GDD, QA limpo, build candidata reproduzível e validação no fluxo Steamworks. A baseline web não é essa build. Revisão, configuração de conta e requisitos externos continuam dependências; não anunciar publicação nem compatibilidade sem evidência.

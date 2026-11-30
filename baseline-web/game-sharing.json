@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 2,
+  "title": "Ghost Station",
+  "description": "Uma demonstração de terror em primeira pessoa numa estação subterrânea abandonada. Faz o turno da noite, restaura a energia e descobre o que se move nos corredores — antes que ele te encontre.",
+  "defaultCaptions": {
+    "x": "Ghost Station — uma demonstração de terror em primeira pessoa. Plataforma 9, turno da noite, 03:00. Entra na estação.",
+    "facebook": "Ghost Station é uma demonstração de terror em primeira pessoa numa estação subterrânea abandonada. Faz o turno da noite e descobre o que se move nos corredores.",
+    "reddit": "Ghost Station — demo de terror em primeira pessoa: uma estação abandonada, três criaturas e um turno da noite que não devia existir. Joga no browser.",
+    "discord": "Ghost Station — demo de terror em primeira pessoa. Plataforma 9, 03:00. Entra na estação."
+  },
+  "assets": {
+    "og": "assets/share/og.png",
+    "favicon": "assets/share/favicon.png"
+  }
+}

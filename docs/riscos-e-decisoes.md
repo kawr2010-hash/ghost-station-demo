@@ -1,49 +1,32 @@
-# Riscos, decisões e ideias adicionais
+# Riscos e decisões — Ghost Station
 
-## Decisões de produção registradas
+## Decisões vigentes
 
-| ID | Decisão | Motivo / condição de revisão |
-|---|---|---|
-| D-01 | Demo pública de 10–15 minutos; sessão interna pode durar 20–30 minutos. | Preserva a recomendação executiva e usa a sugestão técnica como janela de validação, sem inflar conteúdo. |
-| D-02 | Um único gerador ativo e um objetivo de energia/escape. | Prova o ciclo central antes de expandir para três geradores. |
-| D-03 | Quatro conjuntos jogáveis; Praça como nó de tensão; Plataforma como marco visual fechado. | Mantém a silhueta do mapa sem abrir todas as alas. |
-| D-04 | Eco determinística por estados e seed fixa na validação inicial. | Torna bugs reproduzíveis. Memória probabilística mais sofisticada só após passar o gate. |
-| D-05 | Arte e áudio finais começam depois da validação do ciclo. | Evita investir esforço em conteúdo que talvez precise ser redesenhado. |
-| D-06 | Sem orçamento externo comprometido. | Usar equipe, ferramentas e capacidade existentes; custos futuros exigem nova decisão. |
+| Tema | Estado atual |
+|---|---|
+| Privacidade | Repositório privado durante o desenvolvimento. |
+| Baseline | Build web jogável Three.js/TypeScript/Vite; source preservada em `baseline-web/`; save local em `localStorage`. |
+| Código | Preservar sem alterações nesta etapa; comparação com GDD/planta e playtest humano ainda pendentes. |
+| Duração | Protótipo interno: 10–15 min, um gerador. Demo futura: três geradores e fuga sudoeste. 20–30 min é hipótese a medir; confrontar com GDD 50–90 min por dados; acima de 2 h é alerta do GDD. |
+| Geradores | Decisão formal: um no protótipo interno; três na futura Demo Steam, em qualquer ordem, com saída sudoeste. |
+| Planta | Mapa atual não segue a planta. Blockout é não aprovado; G1→Praça é conector hipotético a validar. |
+| Engine | Nenhuma migração. Godot 4.7 aparece em planejamento, mas sem build jogável. |
+| Steam | Não há build Steam confirmada nem aprovação/publicação. |
 
-## Registro de riscos
+## Riscos e mitigação
 
-| Risco | Sinal de alerta | Mitigação / responsável a designar |
-|---|---|---|
-| **Crescimento do mapa antes de provar o loop** (principal) | Proposta de abrir novas salas ou adicionar geradores antes do Gate C. | Recorte de quatro conjuntos; mudanças passam por decisão de escopo e impacto no prazo. Produção/direção. |
-| **Eco parece injusta ou aleatória** | Jogador não consegue relacionar som, visão e chegada da Eco. | Greybox, sinais consistentes, seed fixa, replay e teste sem guia. Design/engenharia. |
-| **A lógica interna é grande demais para uma Demo curta** | Muito tempo calibrando pesos/85%/memória sem feedback perceptível. | Começar por estados e contadores simples; mover aprendizado avançado para backlog pós-gate. Engenharia. |
-| **Rádio e lanterna confundem ou trivializam a ameaça** | Jogador ignora pistas ambientais ou usa um aparelho como solução universal. | Uma função principal por aparelho; teste A/B no greybox antes de produzir assets finais. Design/áudio. |
-| **Objetos aleatórios escondem bugs e confundem playtest** | A mesma falha não se reproduz ou o jogador perde tempo procurando item. | Seed fixa e layout previsível até M3; randomização somente se houver evidência de valor. Engenharia/design. |
-| **Meta de desempenho sem máquina definida** | “60 FPS” não pode ser reproduzido pela equipe. | Nomear o PC de referência em pré-produção e registrar resolução/configuração. Produção/QA. |
-| **A build Windows ou Steamworks atrasa a entrega** | Exportação não testada ou acesso/conta/metadados indisponíveis perto do fim. | Validar export cedo; verificar acesso Steamworks no início; manter publicação como gate separado. Engenharia/produção. |
-| **Arquivos binários crescem e tornam o histórico pesado** | Modelos, áudio e vídeo grandes são adicionados sem política. | Usar Git LFS para assets realmente grandes; revisar armazenamento antes de adicionar lotes. A cópia atual da planta tem cerca de 4 MB e fica no Git normal. |
-| **Escopo/horas reais diferem das premissas** | Uma pessoa acumula programação, arte, áudio e QA; milestone escorrega. | Medir disponibilidade no pré-semana; estender o cronograma em vez de cortar validação. Produção. |
+| Risco | Mitigação |
+|---|---|
+| A duração da Demo de três geradores diverge da hipótese | Medir tempos em playtest humano e comparar a distribuição com a hipótese 20–30 min e a referência 50–90 min do GDD; propor ajuste por dados. |
+| Blockout cria conexão não suportada | Validar G1→Praça em greybox; remover ou redesenhar se a planta não sustentar. |
+| Playthrough automatizado não representa experiência humana ou GPU real | Chromium 151/WebGL2 chegou aos créditos em 5min55s (3 geradores, 3 consoles, perseguições/extração), com 6 mortes, 7 perseguições e 1 travamento breve; 800×450 SwiftShader ~2,7 FPS (software). Medir clareza/duração com pessoas e FPS em GPU física. |
+| QA não termina limpa | `pnpm typecheck` isolado exit 0; 28 testes aprovados, mas suíte termina em `EMFILE` nos watchers do preview. Resolver e repetir; não declarar gate aprovado com erro. |
+| IA atual difere do GDD | Separar awareness/behavior atual das propostas; avaliar escopo após playtest, sem classificar gap como bug automaticamente. |
+| Demo curta conflita com duração do GDD | Tratar 10–15, 20–30 e 50–90 min como alvos de escopos distintos; medir sem misturá-los. |
+| A Eco vira guia ou injusta | Sem setas/posições/barras; ensinar por som, movimento e ritmo; testar reação, investigação e resfriamento. |
+| Acessibilidade não é testada | Validar mono, captions, alternativas visuais, flash reduzido; registrar leitor de tela e hardware/browser como pendências. |
+| Save é interpretado como sincronizado | Informar que `localStorage` é local e não sincroniza entre dispositivos. |
 
-## Ideias adicionais — priorizadas e com gate
+## Ideias de baixo risco para testar
 
-### Prioridade alta, baixo custo
-
-- **Sinais com gramática consistente:** aproximação, varredura e resfriamento usam padrões distintos de áudio/luz/relógio. Isso torna a Eco “legível” sem expor a IA.
-- **Placas diegéticas curtas:** instruções de emergência e rótulos de energia ensinam função do gerador, saída bloqueada e infraestrutura sem tutorial longo.
-- **Replay/seed interno e painel de debug:** ajuda a equipe a reproduzir comportamento sem mostrar números internos ao jogador.
-- **Contraste de rotas:** Praça é curta e exposta; Ventilação/Segurança é o contorno. O jogador decide com informação incompleta, mas não às cegas.
-
-### Testar somente depois do ciclo básico
-
-- **Rádio como leitura imperfeita de direção/proximidade**, não marcador de posição exato. Manter ruído e pistas do cenário como fonte principal.
-- **Feedback de energia à distância:** após ligar o gerador, uma luz/ronco distante confirma que a estação reagiu e orienta a fuga.
-- **Um micro-momento de identidade visual do metrô:** silhueta do vagão, anúncio interrompido ou sinalização antiga; apenas se couber no percurso e não virar conteúdo novo.
-
-### Não colocar na primeira Demo
-
-Segundo e terceiro geradores, mapa inteiro aberto, 50–90 minutos de conteúdo, coleta complexa, sistemas adaptativos difíceis de reproduzir, cosméticos, múltiplos finais ou trabalho externo pago. Revisitar após dados de compreensão, conclusão e feedback.
-
-## Git e ferramentas
-
-O repositório foi planejado como privado. As referências foram copiadas para `reference/`. Há padrões Git LFS documentados para assets grandes, mas Git LFS não está instalado neste ambiente; antes de adicionar arquivos cobertos por esses padrões, instalar e inicializar Git LFS no ambiente de desenvolvimento usado pela equipe.
+Sinais ambientais diegéticos; mixagem em que SFX críticos têm prioridade sobre música; captions e pistas visuais redundantes por textura/pose/direção; rota alternativa com troca clara entre exposição e cobertura; e painel interno de QA para repetir seeds sem expor probabilidades na interface. São propostas, não recursos confirmados.

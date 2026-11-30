@@ -1,52 +1,74 @@
-# Ghost Station — Demo para Steam
+# Ghost Station — Demo
 
-> **Dossiê de pré-produção e coordenação.** Esta versão organiza o escopo, a rota, os marcos e os critérios da Demo; ainda não contém um build jogável. A prioridade é provar um ciclo curto e legível antes de produzir o mapa completo.
+Dossiê privado de pré-produção, baseline web e validação da futura Demo. O projeto já tem uma build web jogável preservada em [`baseline-web/`](baseline-web/), feita com Three.js, TypeScript e Vite. Ela **não é uma build Steam**. Não há migração aprovada para Godot.
 
-## A proposta em uma frase
+## Direção e estágios
 
-Um survival horror de metrô em que o jogador aprende a **ler a Eco** — pelos sons, sinais de luz e relógio — para criar uma distração, esperar a busca passar, religar um gerador e escapar.
+O objetivo é testar Ghost Station como survival horror psicológico em primeira pessoa, em que o jogador lê e manipula o foco da Eco por som, movimento, ritmo e escolha de rota. O primeiro marco é um protótipo interno de **10–15 minutos**, com um gerador. A decisão formal de escopo para a futura Demo pública da Steam é **três geradores e fuga pelo sudoeste**. A faixa de **20–30 minutos é hipótese**, a medir com playtest humano; não significa que a build atual esteja pronta para a Steam.
 
-## Recorte da Demo pública
+A planta completa é o mapa-mestre de revisão/expansão, mas a topologia da build web atual ainda não a segue. O estudo de blockout em [`proposals/`](proposals/) é uma proposta não aprovada; a ligação Gerador 1–Praça precisa de validação. Preserve a baseline sem alterações nesta etapa.
 
-- **Duração-alvo:** 10–15 minutos.
-- **Objetivo:** reativar apenas o Gerador 1 e alcançar a saída.
-- **Rota-base:** Sala de Serviço → Sala de Som/Gerador 1 → retorno por Ventilação/Segurança → Sala de Espera/Saída.
-- **Uma rota alternativa:** cruzamento mais curto e exposto pela Praça de Alimentação.
-- **Espaços acessíveis:** quatro conjuntos compactos (Serviço; Som/Gerador 1; Ventilação/Segurança; Espera/Saída). A Praça funciona como nó de tensão, não como ala inteira; a Plataforma dos Trens é um marco visual e permanece fechada.
-- **Ciclo:** explorar → criar ruído/isca → ler a Eco e se esconder → cumprir o objetivo → escapar.
-- **Base técnica indicada pela equipe:** Godot 4.7, GDScript, módulos independentes, grafo de salas e IA determinística por estados.
+## GDD versus recorte da Demo
 
-O GDD descreve a visão ampliada da estação, três geradores e partidas de 50–90 minutos. Isso **não é o escopo da primeira Demo Steam**. A fatia pública será curta; a equipe pode testar internamente por 20–30 minutos e fazer um teste de resistência de 30 minutos sem adicionar conteúdo só para alongar a Demo. Ver [escopo e mapa](docs/escopo-e-mapa.md) e [plano de produção](docs/plano-de-producao.md).
+O GDD descreve energia como progresso da estação por três geradores em extremidades distintas, em qualquer ordem: estado 0/3–3/3; cada gerador conta uma vez; 3/3 restaura energia e libera a saída sudoeste. Isso não é uma bateria do jogador e o GDD não exige a Sala dos Sistemas para fugir. A Direção/Produção formalizou três geradores e saída sudoeste para a Demo futura; o protótipo interno usa um gerador.
 
-## Controles previstos
+O GDD original indica 50–90 minutos e alerta acima de 2 horas. A faixa de 20–30 minutos da Demo é hipótese a medir por playtest humano e comparar com a referência do GDD para decidir por dados; o tempo de execução automatizada não mede duração ou clareza humana.
+
+## Propostas do Lead e decisão vigente
+
+A revisão do Lead mantém **três geradores como intenção do jogo completo e do mapa-mestre**. A alternativa anterior de um gerador na Demo Steam foi substituída pela decisão formal de três; os dois anexos do Lead permanecem preservados como propostas, não como aprovação de seus demais cortes. Um gerador é o escopo do protótipo interno. Detalhes em [`proposals/README.md`](proposals/README.md).
+
+## Baseline web: estado factual
+
+- Código-fonte preservado em `baseline-web/`; save local via `localStorage`, sem sincronização entre dispositivos.
+- O mapa da build atual ainda não segue a planta desenhada.
+- A build web é jogável; não há build Steam confirmada nem versão jogável em Godot 4.7. Godot aparece em um dossiê de planejamento, sem migração aprovada.
+- `pnpm typecheck` isolado passou (exit 0); 28 testes foram aprovados, mas a suíte termina com `EMFILE` nos watchers do preview, então o gate geral de QA continua aberto.
+- Playthrough automatizado em Chromium 151/WebGL2 ativo: título/objetivo abriram, W moveu o personagem, e o autopiloto passou por 3 geradores, 3 consoles, perseguições e extração, chegando aos créditos em 5min55s de tempo de jogo. Observou 6 mortes, 7 perseguições e 1 travamento breve; sem softlock ou botão desencravar. Sem erro fatal de JS; um 403 externo do Amplitude não teve impacto. Em 800×450 com SwiftShader: ~2,7 FPS por renderização de software, não medição de GPU física.
+- Esse percurso automatizado não valida clareza humana, duração de jogadores nem FPS em GPU física. Playtest humano e avaliação em GPU física seguem pendentes. Um harness anterior bloqueou WebGL2; a execução posterior o superou naquele ambiente.
+- Leitor de tela, hardware real e testes em Safari/iOS/Firefox continuam pendentes.
+- A build atual usa awareness visual contínua para chase, emboscada após três entradas na mesma zona em 45 s e busca de cerca de 6 s. A proposta do GDD de confiança por setor, previsão da quarta entrada e busca perto de 25 s é um gap de design a avaliar, não um bug automaticamente.
+
+## Eco e acessibilidade — direção proposta
+
+A Eco deve ser uma predadora adaptativa, não um guia. Evitar setas, barras numéricas, marcadores de posição e alertas persistentes de estados ocultos. Pistas de som, movimento e ritmo devem permitir inferir aproximação, investigação, perseguição e perda de interesse; ruído sem contato visual leva à investigação, e perseguição depende de percepção real. Evitar conhecimento perfeito, teleporte ou contorno através de paredes.
+
+Como proposta de acessibilidade, música cede aos efeitos críticos, a mixagem continua legível em mono, captions e sinais visuais usam textura/pose/direção sem depender só de cor ou panorâmica, e flashes são reduzidos. Essas diretrizes ainda precisam de implementação e teste.
+
+## Controles canônicos
 
 | Ação | Controle |
 |---|---|
 | Mover | WASD ou setas |
 | Correr | Shift |
 | Agachar | Q |
-| Interação universal (toque/manter conforme o contexto) | E |
-| Alternar lanterna | L |
-| Alternar rádio | R |
+| Interação universal | E — toque ou segurar conforme a ação |
+| Lanterna / rádio | L / R |
 | Inventário | 1–5 |
 | Pausar | Esc |
 
-**F, V, K e C não devem aparecer** no mapa de controles, nas instruções nem nos tutoriais. O rádio deve ter uma função única e compreensível na Demo; a sugestão atual é captar interferência direcional imperfeita da Eco, sem substituir os sinais do cenário.
+Não usar F/V/K/C no mapa principal de controles, prompts ou “Como Jogar”.
 
-## Marcos de produção
+## Arquivos principais
 
-1. Travar escopo, plataforma de teste e critérios de aceite.
-2. Montar a rota em greybox e validar navegação/controles.
-3. Fazer o ciclo principal funcionar com arte provisória.
-4. Testar a Eco e o objetivo; só então congelar escopo.
-5. Produzir arte/áudio finais, polir, testar e gerar build Windows.
-6. Preparar materiais e validar o fluxo de publicação na Steam.
+- [`docs/estado-da-baseline-web.md`](docs/estado-da-baseline-web.md) — fatos, lacunas e estado de QA.
+- [`docs/design-da-demo.md`](docs/design-da-demo.md) — fluxo, experiência e hipóteses.
+- [`docs/plano-de-producao.md`](docs/plano-de-producao.md) — plano consolidado de produção e gates.
+- [`docs/plano-de-testes.md`](docs/plano-de-testes.md) — regressão da baseline, hipóteses do GDD e gates.
+- [`docs/playthrough-automatizado.md`](docs/playthrough-automatizado.md) — condições e resultados exatos do autopiloto, separados da validação humana.
+- [`docs/decisoes-e-escopo.md`](docs/decisoes-e-escopo.md) — decisões vigentes e questões ainda bloqueadas.
+- [`docs/validacao-e-aceite.md`](docs/validacao-e-aceite.md) — critérios e estado de validação.
+- [`docs/escopo-e-mapa.md`](docs/escopo-e-mapa.md) — planta-mestre, recorte, decisões de geradores e blockout.
+- [`docs/ordens-de-trabalho.md`](docs/ordens-de-trabalho.md) — ordens atualizadas para os grupos.
+- [`docs/backlog-inicial.md`](docs/backlog-inicial.md) — etapas e tarefas por gate.
+- [`docs/arquitetura-e-eco.md`](docs/arquitetura-e-eco.md) — direção técnica conceitual, não implementação.
+- [`docs/riscos-e-decisoes.md`](docs/riscos-e-decisoes.md) — riscos e mitigações vigentes.
+- [`docs/publicacao-steam.md`](docs/publicacao-steam.md) — checklist futuro, não status de prontidão.
+- [`docs/blockout-proposto.md`](docs/blockout-proposto.md) — proposta visual não aprovada.
+- [`docs/ritmo-e-duracao.md`](docs/ritmo-e-duracao.md) — diferença entre duração do GDD, protótipo e Demo futura.
+- [`reference/`](reference/) — GDD original e planta original, preservados sem alterações.
+- [`proposals/`](proposals/) — blockout e documentos do Lead, preservados como propostas não aprovadas.
 
-O detalhamento, as dependências, os riscos e o backlog estão em `docs/`. As referências entregues foram preservadas em [`reference/`](reference/): GDD original e planta desenhada.
+## Privacidade e estado
 
-## Estado e regra de escopo
-
-- **Fase:** pré-produção / planejamento.
-- **Orçamento externo:** não comprometido.
-- **Próximo gate:** aprovar o recorte de quatro conjuntos jogáveis e iniciar o greybox.
-- Conteúdo novo só entra na Demo se ajudar a ensinar ou testar o ciclo principal; geradores 2 e 3, alas completas e sistemas avançados ficam para depois da validação.
+O repositório permanece privado durante o desenvolvimento. O pacote não confirma publicação, aprovação da Steam, data de lançamento, migração de engine nem aprovação do blockout.

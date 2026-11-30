@@ -1,62 +1,45 @@
-# Backlog inicial da Demo
+# Backlog inicial — Ghost Station
 
-Use este arquivo como backlog de coordenação até haver projeto Godot e issues suficientes. Cada tarefa deve ter um responsável e estimativa depois de confirmada a capacidade semanal da equipe.
+Este backlog coordena a pré-produção sem autorizar mudanças de código. Repositório privado; baseline web jogável preservada. Escopo formal: protótipo interno com um gerador; futura Demo Steam com três geradores e fuga sudoeste. Não há build Steam confirmada nem migração de engine.
 
-## M0 — Preparação
+## M0 — Preparar revisão da baseline
 
-- [ ] **B-001** Confirmar escopo público: 10–15 min, 1 gerador, 4 conjuntos, 1 final. — depende de decisão de direção/produção.
-- [ ] **B-002** Definir PC Windows de referência para 1080p/60 FPS. — bloqueia aceite de performance.
-- [ ] **B-003** Confirmar equipe/disponibilidade, versão exata do Godot 4.7 e templates. — bloqueia cronograma detalhado/CI.
-- [ ] **B-004** Confirmar acesso Steamworks e responsável por página/build. — iniciar cedo; não bloqueia greybox.
-- [ ] **B-005** Definir padrão de nomes/pastas, branches e política LFS. — antes dos binários de produção.
+| Tarefa | Entrega |
+|---|---|
+| M0-01 | Usar o smoke automatizado Chromium 151/WebGL2 (concluído) como evidência técnica; agendar/registrar playtest humano e teste em GPU física. |
+| M0-02 | Documentar percurso automatizado e completar playtest humano sem alterar código; registrar save localStorage e limitações. |
+| M0-03 | Reexecutar suíte até terminar sem `EMFILE`; `pnpm typecheck` isolado exit 0 e 28 testes aprovados, mas gate geral permanece aberto. |
+| M0-04 | Comparar mapa atual com planta e marcar adjacências diferentes. |
+| M0-05 | Marcar o blockout como não aprovado e validar/remover conexão Gerador 1→Praça. |
 
-## M1 — Greybox da rota
+## M1 — Protótipo interno de 10–15 minutos
 
-- [ ] **B-101** Criar projeto Godot e cena de teste com movimento/câmera em primeira pessoa.
-- [ ] **B-102** Greyboxar Serviço, Som/Gerador 1, Praça, Ventilação/Segurança e Saída como grafo navegável.
-- [ ] **B-103** Criar rota principal e bifurcação (atalho exposto vs contorno), portas e limites.
-- [ ] **B-104** Implementar controles previstos e prompts; checar ausência de F/V/K/C.
-- [ ] **B-105** Adicionar spawn, relógio simples, interações e saída bloqueada.
-- [ ] **B-106** Revisar cobertura, linhas de visão e esconderijo no mapa cinza.
+| Tarefa | Entrega |
+|---|---|
+| M1-01 | Definir e testar o ciclo interno de 10–15 min com um gerador, conforme escopo formal. |
+| M1-02 | Testar ruído, investigação, visão, perseguição, repetição, busca e esconderijo na baseline. |
+| M1-03 | Testar topologia, loops, distribuição de itens, ordem de objetivos e ausência de softlock. |
+| M1-04 | Confirmar que o jogador entende objetivo, custo do ruído e saída sem instrução oral. |
 
-## M2 — Ciclo principal
+## M2 — Gate de escopo e direção
 
-- [ ] **B-201** Publicar eventos de ruído por origem/intensidade/tempo.
-- [ ] **B-202** Implementar Eco: investigar ruído, perseguir visão, buscar, resfriar e retomar.
-- [ ] **B-203** Comunicar estados por som/luz/relógio, inclusive enquanto o jogador se esconde.
-- [ ] **B-204** Fazer isca sem contato visual atrair investigação, não perseguição automática.
-- [ ] **B-205** Ativar Gerador 1, produzir consequência de áudio e liberar a saída.
-- [ ] **B-206** Implementar fim da Demo e reinício consistente.
-- [ ] **B-207** Tornar seed e eventos determinísticos para regressão.
-- [ ] **B-208** Criar painel de debug interno para estado/destino/timers da Eco.
+| Tarefa | Entrega |
+|---|---|
+| M2-01 | Comparar resultados do playtest com o sistema de energia 0/3–3/3 e Eco adaptativa descritos no GDD. |
+| M2-02 | Escopo já decidido: três geradores e fuga sudoeste na futura Demo Steam; validar topologia contra GDD/planta, sem reabrir a contagem sem nova decisão formal. |
+| M2-03 | Aprovar ou redesenhar o blockout, com validação do conector G1→Praça. |
+| M2-04 | Medir com humanos a duração do protótipo (10–15 min, 1 gerador) e da versão futura (3 geradores); comparar a hipótese 20–30 min com GDD 50–90 min e decidir duração por dados. |
+| M2-05 | Só então decidir necessidades de implementação, engine e escopo técnico. |
 
-## M3 — Validação e congelamento
+## M3 — Se aprovado: preparar Demo pública Steam (20–30 min)
 
-- [ ] **B-301** Rodar a rota do início ao fim com arte provisória.
-- [ ] **B-302** Testar a janela de resfriamento de aproximadamente 25 s e sua leitura.
-- [ ] **B-303** Fazer teste observado sem instrução oral e registrar confusões.
-- [ ] **B-304** Medir duração e ajustar percurso para 10–15 min.
-- [ ] **B-305** Revisar o backlog; aprovar apenas mudanças que reforçam o ciclo; registrar scope lock.
+| Tarefa | Entrega |
+|---|---|
+| M3-01 | Preparar recorte futuro de três geradores com fuga sudoeste, rota alternativa e final claro; faixa 20–30 min permanece hipótese humana. |
+| M3-02 | Validar pistas da Eco e acessibilidade: mono, captions, sinalização não dependente de cor/pan, flashes reduzidos. |
+| M3-03 | Testar navegador/hardware suportado, estabilidade, saída, salvamento e compatibilidade da build escolhida. |
+| M3-04 | Preparar checklist da Steam apenas após build candidata e revisão de publicação. |
 
-## M4 — Conteúdo final (somente após B-305)
+## Regra de entrada
 
-- [ ] **B-401** Aplicar estilo visual aos quatro conjuntos aprovados.
-- [ ] **B-402** Gravar/montar sinais sonoros distintos de aproximação, busca e resfriamento.
-- [ ] **B-403** Finalizar feedback da lanterna e do rádio após teste de entendimento.
-- [ ] **B-404** Criar sinalização ambiental e prompts contextuais mínimos.
-- [ ] **B-405** Adicionar a vista da Plataforma e identidade sonora/visual do metrô sem abrir a ala.
-
-## M5/M6 — Qualidade e Steam
-
-- [ ] **B-501** Adicionar testes lógicos/headless da Eco, gerador, portas e saída.
-- [ ] **B-502** Automatizar build Windows em CI depois de fixar versão e templates.
-- [ ] **B-503** Rodar 10 execuções de seed fixa e corrigir Eco presa/objetivos ignorados.
-- [ ] **B-504** Rodar teste de resistência de 30 minutos e testar reinício/softlocks.
-- [ ] **B-505** Validar 1080p/60 FPS no PC de referência e registrar resultados.
-- [ ] **B-506** Revisar controles/tutorial e conferir que F/V/K/C não aparecem.
-- [ ] **B-507** Preparar capturas/texto/build candidata e validar no fluxo Steamworks.
-- [ ] **B-508** Decidir data de lançamento só após aprovação técnica, material pronto e dependências Steamworks confirmadas.
-
-## Regra de entrada de novas tarefas
-
-Toda tarefa nova deve declarar qual critério da Demo melhora, esforço aproximado e dependência. Se não melhora a leitura da Eco, o ciclo, a clareza do objetivo ou a confiabilidade do build, fica em “depois da Demo”.
+Toda tarefa nova precisa indicar hipótese, decisão que depende dela, teste de aceitação, impacto no mapa e risco de regressão. Não mudar código, expandir mapa ou anunciar lançamento enquanto M0–M2 estiverem abertos.

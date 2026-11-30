@@ -1,41 +1,32 @@
 # Validação e critérios de aceite
 
-Os números abaixo são **metas iniciais para decidir**, não resultados já medidos. Ajustá-los após o primeiro playtest sem relaxar o princípio central: o jogador precisa entender sinais justos da Eco e conseguir concluir o ciclo.
+## O que está sendo validado
 
-## Experiência e compreensão
+O playthrough automatizado em Chromium 151/WebGL2 ativo já abriu e completou um percurso até os créditos. Agora é necessário comparar topologia baseline/GDD/planta e realizar playtest humano. O escopo está formalizado: protótipo interno de 10–15 minutos com um gerador; futura Demo Steam com três geradores e fuga sudoeste. Os 20–30 minutos são hipótese a medir com participantes e comparar por dados com os 50–90 minutos do GDD; acima de 2 horas é alerta do GDD.
 
-- Duração-alvo da Demo pública: **10–15 minutos** para uma primeira sessão.
-- O jogador consegue, sem explicação oral, identificar o objetivo de energia e perceber que a saída só abre após a ativação.
-- Após jogar, pelo menos 8 de 10 participantes de teste (se houver 10 disponíveis) conseguem explicar que ruído atrai/informa a Eco e que a busca pode esfriar; se não houver amostra suficiente, registrar a limitação em vez de tratar como aprovação estatística.
-- Jogadores reconhecem por som/luz/relógio quando a Eco se aproxima, investiga e perde interesse; os sinais continuam presentes quando estão escondidos.
-- Lanterna e rádio têm funções distintas e são descobertos sem confundir a função de interação universal.
-- O atalho pela Praça e o contorno Ventilação/Segurança comunicam escolhas reais de risco/cobertura.
+## Estado atual — não é aprovação
 
-## Robustez da Eco e do ciclo
+`pnpm typecheck` isolado passou (exit 0), e 28 testes foram aprovados, mas a suíte termina com `EMFILE` nos watchers de preview, então o gate geral de QA continua aberto. Chromium 151/WebGL2 ativo completou três geradores, três consoles, perseguições e extração até os créditos em 5min55s; ocorreram 6 mortes, 7 perseguições e 1 travamento breve, sem softlock/desencravar e sem erro fatal de JS. O 403 externo do Amplitude não teve impacto. A 800×450, SwiftShader marcou ~2,7 FPS por software — não GPU física. É um percurso automatizado, não mede clareza/duração humana. Detalhes em [registro técnico](playthrough-automatizado.md).
 
-- **10 execuções reproduzíveis com seed fixa**: a Eco não fica presa, não ignora ruído/objetivo e sempre consegue percorrer os destinos alcançáveis.
-- Mesma sequência de inputs/seed deve produzir decisões equivalentes o bastante para depuração.
-- Gerador, estado de energia e saída não podem ficar dessincronizados após reinício, interação repetida ou perseguição.
-- **Nenhum softlock conhecido** no ciclo completo; fazer pelo menos um teste de resistência de 30 minutos em build de QA. O soak não altera a duração da Demo.
-- Testar os casos de borda: isca sem linha de visão; visão durante deslocamento; jogador escondido durante os ~25 segundos; gerador acionado sob pressão; morte/reinício; sair da rota/entrar em porta trancada.
+Playtest humano, hardware/GPU física, leitor de tela e testes em Safari/iOS/Firefox continuam pendentes. O save da baseline é local via `localStorage`, sem sincronização.
 
-## Desempenho e entrega
+## Gate de baseline
 
-- Alvo: **60 FPS em 1080p** no PC de referência registrado no início do projeto. Sem identificar CPU/GPU/RAM, a meta ainda não é verificável.
-- Build Windows criada de forma repetível em CI depois de fixar Godot 4.7 e templates.
-- Mapa de controles e prompts conferidos: WASD/setas, Shift, Q, E, L/R, 1–5, Esc; sem F/V/K/C.
-- Teste de instalação/execução, áudio, resolução, pause/retorno, reinício e encerramento.
-- Sem dependência de material externo (vídeos/guias) para completar o tutorial básico.
+| Critério | Evidência necessária |
+|---|---|
+| Inicialização | Estação inicia em navegador com WebGL2 e logs/erros registrados. |
+| Execução de testes | Suíte termina sem `EMFILE`; registrar `typecheck`, build, smoke e QA separadamente. |
+| Mapa | Registrar topologia da build atual e diferenças frente à planta original. |
+| Persistência | Confirmar save local e documentar ausência de sincronização entre dispositivos. |
+| Ciclo | Jogar a baseline até um estado de conclusão ou limite claro; observar objetivo, IA, rota e saída sem coaching. |
+| Propostas do GDD | Avaliar separadamente os testes de geradores/IA previstos em `plano-de-testes.md`; não chamá-los de recursos implementados. |
 
-## Roteiro de teste por gate
+## Gate do protótipo interno (10–15 min)
 
-1. **Greybox:** percurso, portas, colisões, alcance da saída e legibilidade do mapa.
-2. **Ciclo sem arte:** realizar isca, observar investigação, esconder-se, esperar resfriamento, ligar gerador e escapar.
-3. **Teste de compreensão:** observação silenciosa de jogadores; anotar primeira confusão e primeira inferência correta.
-4. **Regressão fixa:** 10 execuções com seed e eventos controlados; registrar estado/transição da Eco.
-5. **Soak/performance:** 30 minutos, 1080p no PC de referência; medir gargalos e procurar softlocks.
-6. **Release candidate:** validar build Windows e revisar todos os textos, controles e assets de loja.
+Metas iniciais, não resultados: participantes identificam o objetivo e a saída; interpretam pelo menos duas famílias de pistas; distinguem investigação de ruído de perseguição após percepção real; percebem uma alternativa de rota; conseguem terminar ou explicar o próximo passo sem softlock. Este protótipo interno usa um gerador; a Demo futura foi formalmente definida com três.
 
-## Decisão do gate
+## Gate para validar a futura Demo Steam (3 geradores)
 
-A Demo não avança para publicação se a Eco parecer arbitrária, se os sinais forem ilegíveis, se jogadores não entenderem o objetivo, se houver bloqueio conhecido ou se a build não cumprir o PC de referência. Corrigir o ciclo é preferível a adicionar tutorial extenso, salas ou um segundo gerador.
+Depois do protótipo, comparar baseline, GDD e planta, validar o recorte de três geradores com fuga sudoeste e medir a duração em teste humano. Comparar dados com a hipótese de 20–30 min e a referência GDD de 50–90 min para decidir a duração por evidência. Só considerar build candidata quando duração, controles, rota, final, áudio/acessibilidade e QA tiverem evidências completas. Não há aprovação de publicação ou build Steam hoje.
+
+Ver [plano de testes](plano-de-testes.md), [duração](ritmo-e-duracao.md) e [estado da baseline](estado-da-baseline-web.md).
