@@ -1,4 +1,4 @@
-name: Deploy Ghost Station to GitHub Pages
+name: Deploy Ghost Station playable demo to GitHub Pages
 
 on:
   workflow_dispatch:
@@ -29,18 +29,18 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-          cache-dependency-path: baseline/threejs-before-demo-review/pnpm-lock.yaml
+          cache-dependency-path: playable-demo/pnpm-lock.yaml
 
       - name: Install locked dependencies
-        working-directory: baseline/threejs-before-demo-review
+        working-directory: playable-demo
         run: pnpm install --frozen-lockfile
 
       - name: Build static source output
-        working-directory: baseline/threejs-before-demo-review
+        working-directory: playable-demo
         run: pnpm run manus:build-source
 
       - name: Prepare Pages artifact
-        run: touch baseline/threejs-before-demo-review/dist/.nojekyll
+        run: touch playable-demo/dist/.nojekyll
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -48,7 +48,7 @@ jobs:
       - name: Upload only the game build
         uses: actions/upload-pages-artifact@v3
         with:
-          path: baseline/threejs-before-demo-review/dist
+          path: playable-demo/dist
 
   deploy:
     environment:

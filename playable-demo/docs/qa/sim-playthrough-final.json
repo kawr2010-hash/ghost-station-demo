@@ -1,0 +1,180 @@
+{
+  "summary": {
+    "generatedAt": "2026-11-30T17:34:46.166Z",
+    "runs": 1,
+    "passed": 1,
+    "failed": 0,
+    "completedCredits": 1,
+    "avgGameMinutes": 2,
+    "totalDeaths": 2,
+    "totalStuckEvents": 0,
+    "totalKPresses": 0,
+    "totalInsideFrames": 0,
+    "totalChases": 3,
+    "totalHides": 0,
+    "totalWalkedKm": 0.22
+  },
+  "results": [
+    {
+      "index": 1,
+      "seed": 77,
+      "eco": "active",
+      "hide": true,
+      "sideQuests": [],
+      "pass": true,
+      "checks": {
+        "reachedCredits": true,
+        "neverInsideCollider": true,
+        "noNaN": true,
+        "noPageErrors": true,
+        "neverNeededK": true,
+        "objectiveOrder": true,
+        "threeGenerators": true,
+        "escapeWithoutSystems": true
+      },
+      "wallSeconds": 12,
+      "errors": [],
+      "plan": {
+        "genOrder": [
+          "genC",
+          "genA",
+          "genB"
+        ],
+        "side": [],
+        "useDomDigits": false,
+        "exitWithE": false
+      },
+      "completed": true,
+      "gameSeconds": 119.9,
+      "timeline": [
+        {
+          "id": "arrival.exit",
+          "t": 3.4
+        },
+        {
+          "id": "shift.terminal",
+          "t": 10.6
+        },
+        {
+          "id": "blackout.lights",
+          "t": 15.1
+        },
+        {
+          "id": "blackout.vent",
+          "t": 25.3
+        },
+        {
+          "id": "blackout.report",
+          "t": 38.3
+        },
+        {
+          "id": "eco.discover",
+          "t": 45.5
+        },
+        {
+          "id": "genC",
+          "t": 51
+        },
+        {
+          "id": "genA",
+          "t": 63.8
+        },
+        {
+          "id": "genB",
+          "t": 95.2
+        },
+        {
+          "id": "escape.run",
+          "t": 110.5
+        },
+        {
+          "id": "escape.doors",
+          "t": 111
+        },
+        {
+          "id": "demoEnd.credits",
+          "t": 119.9
+        }
+      ],
+      "deaths": [
+        {
+          "t": 68.8,
+          "at": [
+            0.3,
+            12.6
+          ],
+          "eco": "dormant",
+          "oxygen": 85,
+          "title": "ELA ENCONTROU-TE"
+        },
+        {
+          "t": 100,
+          "at": [
+            -1,
+            1.5
+          ],
+          "eco": "dormant",
+          "oxygen": 90,
+          "title": "ELA ENCONTROU-TE"
+        }
+      ],
+      "stuckEvents": [],
+      "unstuckPresses": 0,
+      "gameUnstuckCount": 0,
+      "insideColliderFrames": 0,
+      "maxInsideRun": 0,
+      "offGridSamples": 0,
+      "nanFrames": 0,
+      "chases": 3,
+      "hides": 0,
+      "crouchToggles": 69,
+      "sprintSeconds": 18,
+      "walkedMeters": 220,
+      "maxSpeed": 5.7,
+      "minOxygen": 78,
+      "navFails": 0,
+      "navRebuilds": 6,
+      "notes": [],
+      "final": {
+        "mode": "ending",
+        "focus": null,
+        "hold": "",
+        "holdTime": 0,
+        "holdingInteract": false,
+        "dialogue": "Atrás de ti, o portão fecha-se. Do outro lado, algo bate uma vez.",
+        "puzzle": null,
+        "verify": null,
+        "prompt": "Abrir a saída sudoeste",
+        "position": [
+          -17.7,
+          21.12
+        ],
+        "crouching": false,
+        "eyeHeight": 1.64,
+        "insideCollider": false,
+        "unstuck": 0,
+        "lights": {
+          "pool": 10,
+          "lit": 10,
+          "authoredActive": 31
+        },
+        "blastOpen": 0,
+        "navRebuilds": 6
+      },
+      "missions": [
+        "arrival.exit",
+        "shift.terminal",
+        "blackout.lights",
+        "blackout.vent",
+        "blackout.report",
+        "eco.discover",
+        "genC",
+        "genA",
+        "genB",
+        "escape.run",
+        "escape.doors",
+        "demoEnd.credits"
+      ]
+    }
+  ]
+}

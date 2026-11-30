@@ -1,0 +1,1166 @@
+{
+ "generatedAt": "2026-11-30T17:36:06.234Z",
+ "cell": 0.1,
+ "radius": 0.33,
+ "colliders": 127,
+ "scenarios": [
+  {
+   "id": "intro",
+   "name": "Intro: elevador fechado",
+   "startBlocked": false,
+   "reachableArea": 11.6,
+   "rooms": {
+    "elevator": 60,
+    "entrance": 0,
+    "waiting": 0,
+    "sound": 0,
+    "corridor": 0,
+    "securityCorridor": 0,
+    "security": 0,
+    "wagonCorridor": 0,
+    "wagon": 0,
+    "ventCorridor": 0,
+    "vent": 0,
+    "powerCorridor": 0,
+    "power": 0,
+    "northCorridor": 0,
+    "systemsLobby": 0,
+    "systems": 0
+   },
+   "targets": {
+    "elevator.exit": true,
+    "post.terminal": false,
+    "breaker": false,
+    "vent.crank": false,
+    "genA": false,
+    "genB": false,
+    "genC": false,
+    "systems.door": false,
+    "con1": false,
+    "con2": false,
+    "con3": false,
+    "exit.panel": false,
+    "npc.lucas": false,
+    "npc.passageira": false,
+    "note.security": false,
+    "note.power": false,
+    "note.wagon": false,
+    "note.systems": false,
+    "pickup.wrench": false,
+    "pickup.fuseA": false,
+    "pickup.fuseB": false,
+    "pickup.fuseC": false,
+    "pickup.key": false,
+    "sealed.u1": false,
+    "sealed.u4": false,
+    "sealed.u5": false,
+    "sealed.npc3": false
+   },
+   "wardrobes": {
+    "w1": {
+     "enter": false,
+     "exitFree": true,
+     "exitConnected": false
+    },
+    "w2": {
+     "enter": false,
+     "exitFree": true,
+     "exitConnected": false
+    },
+    "w3": {
+     "enter": false,
+     "exitFree": true,
+     "exitConnected": false
+    },
+    "w4": {
+     "enter": false,
+     "exitFree": true,
+     "exitConnected": false
+    },
+    "w5": {
+     "enter": false,
+     "exitFree": true,
+     "exitConnected": false
+    },
+    "w6": {
+     "enter": false,
+     "exitFree": true,
+     "exitConnected": false
+    },
+    "w7": {
+     "enter": false,
+     "exitFree": true,
+     "exitConnected": false
+    },
+    "w8": {
+     "enter": false,
+     "exitFree": true,
+     "exitConnected": false
+    }
+   }
+  },
+  {
+   "id": "arrival",
+   "name": "Elevador aberto (sair a andar)",
+   "startBlocked": false,
+   "reachableArea": 1071.5,
+   "rooms": {
+    "elevator": 65,
+    "entrance": 78,
+    "waiting": 79,
+    "sound": 79,
+    "corridor": 76,
+    "securityCorridor": 58,
+    "security": 63,
+    "wagonCorridor": 58,
+    "wagon": 63,
+    "ventCorridor": 58,
+    "vent": 64,
+    "powerCorridor": 58,
+    "power": 78,
+    "northCorridor": 75,
+    "systemsLobby": 75,
+    "systems": 0
+   },
+   "targets": {
+    "elevator.exit": true,
+    "post.terminal": true,
+    "breaker": true,
+    "vent.crank": true,
+    "genA": true,
+    "genB": true,
+    "genC": true,
+    "systems.door": true,
+    "con1": false,
+    "con2": false,
+    "con3": false,
+    "exit.panel": true,
+    "npc.lucas": true,
+    "npc.passageira": true,
+    "note.security": true,
+    "note.power": true,
+    "note.wagon": true,
+    "note.systems": false,
+    "pickup.wrench": true,
+    "pickup.fuseA": true,
+    "pickup.fuseB": true,
+    "pickup.fuseC": true,
+    "pickup.key": true,
+    "sealed.u1": true,
+    "sealed.u4": true,
+    "sealed.u5": true,
+    "sealed.npc3": true
+   },
+   "wardrobes": {
+    "w1": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w2": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w3": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w4": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w5": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w6": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w7": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w8": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    }
+   }
+  },
+  {
+   "id": "locked",
+   "name": "Em jogo, Sala dos Sistemas trancada",
+   "startBlocked": false,
+   "reachableArea": 1071.5,
+   "rooms": {
+    "elevator": 65,
+    "entrance": 78,
+    "waiting": 79,
+    "sound": 79,
+    "corridor": 76,
+    "securityCorridor": 58,
+    "security": 63,
+    "wagonCorridor": 58,
+    "wagon": 63,
+    "ventCorridor": 58,
+    "vent": 64,
+    "powerCorridor": 58,
+    "power": 78,
+    "northCorridor": 75,
+    "systemsLobby": 75,
+    "systems": 0
+   },
+   "targets": {
+    "elevator.exit": true,
+    "post.terminal": true,
+    "breaker": true,
+    "vent.crank": true,
+    "genA": true,
+    "genB": true,
+    "genC": true,
+    "systems.door": true,
+    "con1": false,
+    "con2": false,
+    "con3": false,
+    "exit.panel": true,
+    "npc.lucas": true,
+    "npc.passageira": true,
+    "note.security": true,
+    "note.power": true,
+    "note.wagon": true,
+    "note.systems": false,
+    "pickup.wrench": true,
+    "pickup.fuseA": true,
+    "pickup.fuseB": true,
+    "pickup.fuseC": true,
+    "pickup.key": true,
+    "sealed.u1": true,
+    "sealed.u4": true,
+    "sealed.u5": true,
+    "sealed.npc3": true
+   },
+   "wardrobes": {
+    "w1": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w2": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w3": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w4": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w5": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w6": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w7": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w8": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    }
+   }
+  },
+  {
+   "id": "open",
+   "name": "Em jogo, Sala dos Sistemas aberta",
+   "startBlocked": false,
+   "reachableArea": 1144.8,
+   "rooms": {
+    "elevator": 65,
+    "entrance": 78,
+    "waiting": 79,
+    "sound": 79,
+    "corridor": 76,
+    "securityCorridor": 58,
+    "security": 63,
+    "wagonCorridor": 58,
+    "wagon": 63,
+    "ventCorridor": 58,
+    "vent": 64,
+    "powerCorridor": 58,
+    "power": 78,
+    "northCorridor": 75,
+    "systemsLobby": 76,
+    "systems": 67
+   },
+   "targets": {
+    "elevator.exit": true,
+    "post.terminal": true,
+    "breaker": true,
+    "vent.crank": true,
+    "genA": true,
+    "genB": true,
+    "genC": true,
+    "systems.door": true,
+    "con1": true,
+    "con2": true,
+    "con3": true,
+    "exit.panel": true,
+    "npc.lucas": true,
+    "npc.passageira": true,
+    "note.security": true,
+    "note.power": true,
+    "note.wagon": true,
+    "note.systems": true,
+    "pickup.wrench": true,
+    "pickup.fuseA": true,
+    "pickup.fuseB": true,
+    "pickup.fuseC": true,
+    "pickup.key": true,
+    "sealed.u1": true,
+    "sealed.u4": true,
+    "sealed.u5": true,
+    "sealed.npc3": true
+   },
+   "wardrobes": {
+    "w1": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w2": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w3": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w4": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w5": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w6": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w7": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w8": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    }
+   }
+  },
+  {
+   "id": "oldbug",
+   "name": "Build anterior (porta blindada fechada por engano)",
+   "startBlocked": false,
+   "reachableArea": 407.6,
+   "rooms": {
+    "elevator": 65,
+    "entrance": 78,
+    "waiting": 79,
+    "sound": 79,
+    "corridor": 0,
+    "securityCorridor": 0,
+    "security": 0,
+    "wagonCorridor": 0,
+    "wagon": 0,
+    "ventCorridor": 0,
+    "vent": 0,
+    "powerCorridor": 0,
+    "power": 0,
+    "northCorridor": 0,
+    "systemsLobby": 0,
+    "systems": 0
+   },
+   "targets": {
+    "elevator.exit": true,
+    "post.terminal": true,
+    "breaker": true,
+    "vent.crank": false,
+    "genA": true,
+    "genB": false,
+    "genC": true,
+    "systems.door": false,
+    "con1": false,
+    "con2": false,
+    "con3": false,
+    "exit.panel": true,
+    "npc.lucas": false,
+    "npc.passageira": false,
+    "note.security": false,
+    "note.power": false,
+    "note.wagon": false,
+    "note.systems": false,
+    "pickup.wrench": true,
+    "pickup.fuseA": true,
+    "pickup.fuseB": false,
+    "pickup.fuseC": true,
+    "pickup.key": false,
+    "sealed.u1": false,
+    "sealed.u4": false,
+    "sealed.u5": false,
+    "sealed.npc3": false
+   },
+   "wardrobes": {
+    "w1": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w2": {
+     "enter": true,
+     "exitFree": true,
+     "exitConnected": true
+    },
+    "w3": {
+     "enter": false,
+     "exitFree": true,
+     "exitConnected": false
+    },
+    "w4": {
+     "enter": false,
+     "exitFree": true,
+     "exitConnected": false
+    },
+    "w5": {
+     "enter": false,
+     "exitFree": true,
+     "exitConnected": false
+    },
+    "w6": {
+     "enter": false,
+     "exitFree": true,
+     "exitConnected": false
+    },
+    "w7": {
+     "enter": false,
+     "exitFree": true,
+     "exitConnected": false
+    },
+    "w8": {
+     "enter": false,
+     "exitFree": true,
+     "exitConnected": false
+    }
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "[intro] ponto inicial livre",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[intro] porta do elevador utilizável de dentro",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[intro] entrada inacessível com o elevador fechado",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[arrival] ponto inicial livre",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[arrival] sair do elevador a andar chega à entrada",
+   "ok": true,
+   "detail": "entrance=78%"
+  },
+  {
+   "name": "[locked] ponto inicial livre",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] sala entrance alcançável",
+   "ok": true,
+   "detail": "78%"
+  },
+  {
+   "name": "[locked] sala waiting alcançável",
+   "ok": true,
+   "detail": "79%"
+  },
+  {
+   "name": "[locked] sala sound alcançável",
+   "ok": true,
+   "detail": "79%"
+  },
+  {
+   "name": "[locked] sala corridor alcançável",
+   "ok": true,
+   "detail": "76%"
+  },
+  {
+   "name": "[locked] sala securityCorridor alcançável",
+   "ok": true,
+   "detail": "58%"
+  },
+  {
+   "name": "[locked] sala security alcançável",
+   "ok": true,
+   "detail": "63%"
+  },
+  {
+   "name": "[locked] sala wagonCorridor alcançável",
+   "ok": true,
+   "detail": "58%"
+  },
+  {
+   "name": "[locked] sala wagon alcançável",
+   "ok": true,
+   "detail": "63%"
+  },
+  {
+   "name": "[locked] sala ventCorridor alcançável",
+   "ok": true,
+   "detail": "58%"
+  },
+  {
+   "name": "[locked] sala vent alcançável",
+   "ok": true,
+   "detail": "64%"
+  },
+  {
+   "name": "[locked] sala powerCorridor alcançável",
+   "ok": true,
+   "detail": "58%"
+  },
+  {
+   "name": "[locked] sala power alcançável",
+   "ok": true,
+   "detail": "78%"
+  },
+  {
+   "name": "[locked] sala northCorridor alcançável",
+   "ok": true,
+   "detail": "75%"
+  },
+  {
+   "name": "[locked] sala systemsLobby alcançável",
+   "ok": true,
+   "detail": "75%"
+  },
+  {
+   "name": "[locked] interativo post.terminal utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] interativo breaker utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] interativo vent.crank utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] interativo genA utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] interativo genB utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] interativo genC utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] interativo systems.door utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] interativo exit.panel utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] interativo npc.lucas utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] interativo npc.passageira utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] interativo note.security utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] interativo note.power utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] interativo note.wagon utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] interativo pickup.wrench utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] interativo pickup.fuseA utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] interativo pickup.fuseB utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] interativo pickup.fuseC utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] interativo pickup.key utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] interativo sealed.u1 utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] interativo sealed.u4 utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] interativo sealed.u5 utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] interativo sealed.npc3 utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] armário w1: entrar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] armário w1: saída livre e ligada ao mapa",
+   "ok": true,
+   "detail": "{\"x\":-7.3999999999999995,\"z\":23.5}"
+  },
+  {
+   "name": "[locked] armário w2: entrar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] armário w2: saída livre e ligada ao mapa",
+   "ok": true,
+   "detail": "{\"x\":7.3999999999999995,\"z\":17.3}"
+  },
+  {
+   "name": "[locked] armário w3: entrar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] armário w3: saída livre e ligada ao mapa",
+   "ok": true,
+   "detail": "{\"x\":13.399999999999999,\"z\":3.8000000000000003}"
+  },
+  {
+   "name": "[locked] armário w4: entrar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] armário w4: saída livre e ligada ao mapa",
+   "ok": true,
+   "detail": "{\"x\":-0.51,\"z\":10.5}"
+  },
+  {
+   "name": "[locked] armário w5: entrar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] armário w5: saída livre e ligada ao mapa",
+   "ok": true,
+   "detail": "{\"x\":-23.4,\"z\":8}"
+  },
+  {
+   "name": "[locked] armário w6: entrar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] armário w6: saída livre e ligada ao mapa",
+   "ok": true,
+   "detail": "{\"x\":-8.61,\"z\":-12.5}"
+  },
+  {
+   "name": "[locked] armário w7: entrar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] armário w7: saída livre e ligada ao mapa",
+   "ok": true,
+   "detail": "{\"x\":-13.399999999999999,\"z\":2.5}"
+  },
+  {
+   "name": "[locked] armário w8: entrar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] armário w8: saída livre e ligada ao mapa",
+   "ok": true,
+   "detail": "{\"x\":4.4,\"z\":-25.5}"
+  },
+  {
+   "name": "[locked] respawn ligado ao resto do mapa",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[locked] destino do E no elevador (0, 24.9) ligado",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] ponto inicial livre",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] sala entrance alcançável",
+   "ok": true,
+   "detail": "78%"
+  },
+  {
+   "name": "[open] sala waiting alcançável",
+   "ok": true,
+   "detail": "79%"
+  },
+  {
+   "name": "[open] sala sound alcançável",
+   "ok": true,
+   "detail": "79%"
+  },
+  {
+   "name": "[open] sala corridor alcançável",
+   "ok": true,
+   "detail": "76%"
+  },
+  {
+   "name": "[open] sala securityCorridor alcançável",
+   "ok": true,
+   "detail": "58%"
+  },
+  {
+   "name": "[open] sala security alcançável",
+   "ok": true,
+   "detail": "63%"
+  },
+  {
+   "name": "[open] sala wagonCorridor alcançável",
+   "ok": true,
+   "detail": "58%"
+  },
+  {
+   "name": "[open] sala wagon alcançável",
+   "ok": true,
+   "detail": "63%"
+  },
+  {
+   "name": "[open] sala ventCorridor alcançável",
+   "ok": true,
+   "detail": "58%"
+  },
+  {
+   "name": "[open] sala vent alcançável",
+   "ok": true,
+   "detail": "64%"
+  },
+  {
+   "name": "[open] sala powerCorridor alcançável",
+   "ok": true,
+   "detail": "58%"
+  },
+  {
+   "name": "[open] sala power alcançável",
+   "ok": true,
+   "detail": "78%"
+  },
+  {
+   "name": "[open] sala northCorridor alcançável",
+   "ok": true,
+   "detail": "75%"
+  },
+  {
+   "name": "[open] sala systemsLobby alcançável",
+   "ok": true,
+   "detail": "76%"
+  },
+  {
+   "name": "[open] sala systems alcançável",
+   "ok": true,
+   "detail": "67%"
+  },
+  {
+   "name": "[open] interativo post.terminal utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo breaker utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo vent.crank utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo genA utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo genB utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo genC utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo systems.door utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo con1 utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo con2 utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo con3 utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo exit.panel utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo npc.lucas utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo npc.passageira utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo note.security utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo note.power utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo note.wagon utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo note.systems utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo pickup.wrench utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo pickup.fuseA utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo pickup.fuseB utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo pickup.fuseC utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo pickup.key utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo sealed.u1 utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo sealed.u4 utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo sealed.u5 utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] interativo sealed.npc3 utilizável (alcance + linha de vista)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] armário w1: entrar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] armário w1: saída livre e ligada ao mapa",
+   "ok": true,
+   "detail": "{\"x\":-7.3999999999999995,\"z\":23.5}"
+  },
+  {
+   "name": "[open] armário w2: entrar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] armário w2: saída livre e ligada ao mapa",
+   "ok": true,
+   "detail": "{\"x\":7.3999999999999995,\"z\":17.3}"
+  },
+  {
+   "name": "[open] armário w3: entrar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] armário w3: saída livre e ligada ao mapa",
+   "ok": true,
+   "detail": "{\"x\":13.399999999999999,\"z\":3.8000000000000003}"
+  },
+  {
+   "name": "[open] armário w4: entrar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] armário w4: saída livre e ligada ao mapa",
+   "ok": true,
+   "detail": "{\"x\":-0.51,\"z\":10.5}"
+  },
+  {
+   "name": "[open] armário w5: entrar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] armário w5: saída livre e ligada ao mapa",
+   "ok": true,
+   "detail": "{\"x\":-23.4,\"z\":8}"
+  },
+  {
+   "name": "[open] armário w6: entrar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] armário w6: saída livre e ligada ao mapa",
+   "ok": true,
+   "detail": "{\"x\":-8.61,\"z\":-12.5}"
+  },
+  {
+   "name": "[open] armário w7: entrar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] armário w7: saída livre e ligada ao mapa",
+   "ok": true,
+   "detail": "{\"x\":-13.399999999999999,\"z\":2.5}"
+  },
+  {
+   "name": "[open] armário w8: entrar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] armário w8: saída livre e ligada ao mapa",
+   "ok": true,
+   "detail": "{\"x\":4.4,\"z\":-25.5}"
+  },
+  {
+   "name": "[open] respawn ligado ao resto do mapa",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] destino do E no elevador (0, 24.9) ligado",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] ponto de patrulha #0 (0, 9) fora de props",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] ponto de patrulha #1 (0, -3) fora de props",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] ponto de patrulha #2 (0, -16) fora de props",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] ponto de patrulha #3 (11, 7) fora de props",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] ponto de patrulha #4 (-20.5, -6) fora de props",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] ponto de patrulha #5 (-17.3, 4) fora de props",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] ponto de patrulha #6 (-12.5, 9.8) fora de props",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] ponto de patrulha #7 (14, -12) fora de props",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] ponto de patrulha #8 (0, -23) fora de props",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] ponto de patrulha #9 (0, 20) fora de props",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] spawn da Eco \"reveal\" (0, 10.5) fora de props",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] spawn da Eco \"patrolAfterReveal\" (-20.5, -6) fora de props",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] spawn da Eco \"patrolOnContinue\" (-11, -5) fora de props",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] spawn da Eco \"chaseContinue\" (0, -16) fora de props",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] spawn da Eco \"chaseStart\" (0, -30) fora de props",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[open] spawn da Eco \"chaseResume\" (0, 16) fora de props",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "failures": 0
+}
