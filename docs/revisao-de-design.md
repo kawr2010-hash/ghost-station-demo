@@ -43,6 +43,12 @@ Já `src/game/level.ts` implementa outra topologia: Entrada/Elevador, um corredo
 - **Preservar com limites:** relógio e pouca informação na HUD; ensinar a observar sem revelar um mapa completo da IA.
 - **Simplificar na primeira fatia:** deixar a Eco como ameaça principal. As outras entidades e sistemas paralelos só entram se ajudarem o jogador a entender a proposta central.
 
+## Abertura e onboarding do terminal inicial
+
+Proposta para validar na branch, sem alterar a baseline: depois que a porta do elevador abrir, deixar um caminho aberto e curto até o terminal do turno, visível da sala inicial. O primeiro objetivo deve dizer claramente “Inicie o turno no terminal”; o prompt `E` executa a ação, e o terminal confirma “Turno iniciado”. O apagão então cria um segundo objetivo inequívoco: “Restabeleça a energia no quadro de emergência”, com sinalização/iluminação que aponte para o caminho.
+
+O terminal deve confirmar por que a ação funcionou e o que mudou. Se a rota passa por uma porta trancada, ela não deve simplesmente mostrar “Porta selada” sem dizer o que falta ou indicar outro acesso. Testar a sequência com alguém sem contexto: CHEGADA → terminal com E → confirmação do turno → apagão → objetivo do quadro de emergência, tudo sem “Desencravar”. Se o terminal virar um portão confuso ou não for necessário à história, não o tornar obrigatório; removê-lo do caminho crítico ou esclarecer a condição.
+
 ## Riscos de compreensão e justiça
 
 A IA tem regras precisas — confiança por setor, patamar de 85%, janela de resfriamento de cerca de 25 segundos e previsão após a terceira passagem — mas o jogador não vê esses valores. Isso cria mistério, porém pode parecer aleatório se o jogo não der pistas confiáveis.
