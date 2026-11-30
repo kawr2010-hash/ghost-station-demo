@@ -12,7 +12,7 @@ As ordens abaixo refletem as decisões atuais. Nenhum grupo deve tratar o gate d
 
 ## Sistemas e IA
 
-- Depois que o snapshot e o pacote estiverem preservados/sincronizados no remoto, abrir branch separada para fazer 3/3 geradores liberarem a fuga sudoeste via Sala de Espera sem exigir Sala dos Sistemas nem os três consoles; a dependência `systemsDistributionComplete` atual é discrepância de fluxo aprovada para correção, não bug.
+- O snapshot e o pacote foram confirmados no remoto (`c8581bd`, 108/108 arquivos incluídos idênticos; QA e revisão atualizados em `2480709`). Abrir branch separada para fazer 3/3 geradores liberarem a fuga sudoeste via Sala de Espera sem exigir Sala dos Sistemas nem os três consoles; a dependência `systemsDistributionComplete` atual é discrepância de fluxo aprovada para correção, não bug.
 - Validar fuga sem entrar em Sistemas/usar consoles, documentar testes e regressão e solicitar revisão antes de integrar. Não editar a baseline nem misturar a branch na publicação corrente.
 - Investigar em separado a condição inicial `arrival.exit → shift.terminal → apagão`: após CHEGADA, o prompt “E · Porta selada” permaneceu e não se alcançou o terminal de rotina. Confirmar rota e condição esperada antes de classificar; o GDD não a especifica. Não confundir essa etapa com a regra de extração após 3/3.
 - Especificar a Eco por estados/pistas compreensíveis: investigação de ruído, busca, perda de interesse e perseguição.
@@ -38,6 +38,7 @@ As ordens abaixo refletem as decisões atuais. Nenhum grupo deve tratar o gate d
 ## Produção e Release
 
 - Após conferir snapshot, documentos e ausência de segredos, tornar o repositório público conforme autorização do proprietário; manter sem despesas e deixar explícito que o host não garante seis meses. Versionar decisões e documentos; não publicar builds ou correções de branch sem os gates correspondentes.
+- A meta da sprint é um build testável em até 24 horas, não aprovação automática nem promessa de conclusão; manter o site sem novo deploy até playthrough, testes e revisão.
 - Coordenar dependências e gates; não prometer data, escopo comercial, engine ou lançamento sem decisão registrada.
 - Depois do gate, preparar a checklist da Demo Steam com duração definida após playtest (20–30 min é hipótese): estabilidade, onboarding, rota alternativa, encerramento e comunicação da página.
 - Registrar mudanças de escopo em `docs/decisoes-e-escopo.md` antes de atualizar tarefas derivadas.

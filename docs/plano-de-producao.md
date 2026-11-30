@@ -6,6 +6,12 @@ O plano é orientado por gates, não por uma promessa de data. Ainda não há ca
 
 A sequência crítica é: **snapshot versionado e sincronizado → inventário técnico e acesso WebGL2 → comparação da baseline com GDD/planta → protótipo interno → playtest → decisão pública → estimativa e trava de escopo → produção final → QA/build → Steam**. Após a sincronização, o CTO poderá abrir uma branch separada para corrigir o fluxo aprovado; a baseline e a publicação corrente permanecem sem essa mudança até testes, regressão e revisão. A pasta original da baseline permanece intocada.
 
+## Sprint de 24 horas — build testável
+
+Meta definida em 2026-11-30: buscar um build testável em até 24 horas, **sem ampliar escopo, modificar a baseline ou publicar nova build antes dos gates**. É uma meta da equipe, não garantia de conclusão. O snapshot foi confirmado no remoto em `c8581bd` (108/108 arquivos incluídos idênticos); o pacote de QA e a revisão atual foram sincronizados em `2480709`. O CTO pode iniciar uma branch separada, documentando testes e regressão e pedindo revisão antes de integrar.
+
+Pendências reais: concluir o percurso interativo até objetivo/extração, esclarecer em separado o terminal inicial e o prompt “E · Porta selada”, validar a regra aprovada de extração sem Sistemas/consoles, investigar `EMFILE` e revisar a build candidata. A última sessão foi parcial e automatizada, não playtest humano; não houve extração. A existência de um build local anterior não significa que esses gates foram atendidos.
+
 ## Fases e saídas verificáveis
 
 | Fase | Trabalho | Responsável primário | Saída / dependência |
