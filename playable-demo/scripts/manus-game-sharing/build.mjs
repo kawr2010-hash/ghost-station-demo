@@ -4,7 +4,7 @@ import { basename } from 'node:path'
 import { assembleThreejsShareSite, GameSharingValidationError } from './metadata.mjs'
 
 // Publication metadata is public project content; no runtime credentials are embedded here.
-const publicationOrigin = "https://kawr2010-hash.github.io/ghost-station-demo/"
+const publicationOrigin = "https://ghost-station-demo-kawr2010.pages.dev"
 const outputDirectory = "dist"
 const projectTitle = "Ghost Station"
 // Run the original script through the invoking package manager, preserving argument quoting.

@@ -4,7 +4,7 @@ Uma build web de survival horror em primeira pessoa para testar o ciclo principa
 
 ## Jogar
 
-**[Abrir Ghost Station Demo no navegador](https://kawr2010-hash.github.io/ghost-station-demo/)** — exige um navegador atualizado com suporte a WebGL2. Se a página ainda não carregar, o deploy do GitHub Pages pode estar em andamento.
+**[Abrir Ghost Station Demo no navegador](https://ghost-station-demo-kawr2010.pages.dev/)** — exige computador com teclado e mouse e um navegador atualizado com suporte a WebGL2. Clique em **ENTRAR NA ESTAÇÃO** para começar e use o mouse para olhar.
 
 O objetivo é ativar três geradores em alas diferentes, em qualquer ordem, e então escapar pela saída sudoeste, passando pela Sala de Espera. A Sala dos Sistemas e seus consoles são opcionais.
 
@@ -49,4 +49,4 @@ Esses resultados são testes automatizados, não um playtest humano. Ainda é ne
 
 ## Publicação e baseline
 
-O workflow compila `playable-demo/` e envia somente os arquivos estáticos do jogo para GitHub Pages. O repositório é público e não houve gasto para publicar. A disponibilidade gratuita por seis meses não é garantida. A baseline de desenvolvimento original foi preservada separadamente da cópia de trabalho.
+A demo é hospedada como arquivos estáticos no Cloudflare Pages. O workflow opcional de GitHub Pages permanece no repositório, mas essa hospedagem não está habilitada. O repositório é público e a publicação não contratou um plano pago; a disponibilidade gratuita por seis meses não é garantida. A baseline de desenvolvimento original foi preservada separadamente da cópia de trabalho.
