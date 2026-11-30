@@ -8,8 +8,9 @@ A revisão do Lead mantém **três geradores como intenção do jogo completo/ma
 
 A faixa de **20–30 minutos é hipótese**, não resultado: medir com jogadores humanos e comparar com os **50–90 minutos** do GDD. O autopiloto concluiu o percurso em 5min55s, mas esse tempo automatizado não representa duração humana nem valida a futura Demo.
 
-Os arquivos recebidos permanecem intactos. Links internos que apontam a caminhos da pasta de trabalho original podem não existir neste repositório; as fontes preservadas aqui ficam em [`../reference/`](../reference/) e o estado atual da baseline é descrito em [`../docs/estado-da-baseline-web.md`](../docs/estado-da-baseline-web.md).
+Os arquivos de proposta permanecem como insumos, não cortes aprovados. A cópia exata da revisão do Lead que veio no pacote de trabalho está em `revisao-de-design-anexo.md`; ela foi incluída sem edição para preservar o anexo. A versão `revisao-de-design-lead.md` já existente também é mantida como documento de contexto. Links internos herdados podem apontar para caminhos da pasta de trabalho original; as fontes preservadas aqui ficam em [`../reference/`](../reference/) e o estado atual da baseline é descrito em [`../docs/estado-da-baseline-web.md`](../docs/estado-da-baseline-web.md).
 
 - [Revisão de design do Lead](revisao-de-design-lead.md)
+- [Revisão de design — cópia exata do anexo recebido](revisao-de-design-anexo.md)
 - [Ideias priorizadas do Lead](ideias-priorizadas-lead.md)
 - [Blockout visual — proposta não aprovada](planta-mestra-blockout-nao-aprovado.png)
