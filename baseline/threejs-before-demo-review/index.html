@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#05070a" />
+    <meta name="description" content="Ghost Station — demo de terror em primeira pessoa numa estação de serviço abandonada. Três criaturas, uma estação, oxigénio a acabar." />
+    <meta name="color-scheme" content="dark" />
+    <title>Ghost Station — Demonstração</title>
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="apple-touch-icon" href="./favicon.png" />
+    <link rel="preload" href="./fonts/ManusCC0-Bold.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="./fonts/ManusCC0-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <style>
+      html, body { margin: 0; height: 100%; background: #05070a; }
+      #app { position: fixed; inset: 0; }
+      .fatal {
+        position: fixed; inset: 0; display: grid; place-items: center; padding: 32px;
+        background: #05070a; color: #d8d2c2; font: 16px/1.6 system-ui, sans-serif; text-align: center;
+      }
+      .fatal small { color: #918c7e; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+      <div id="ui"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -71,7 +71,7 @@ Manter intacto o baseline atual e usar a planta enviada como **mapa-mestre**. A 
 ## Fontes e evidências
 
 - GDD e planta fornecidos pela equipe: [GDD original](../originals/GhostStation-GDD-original.pdf) e [planta original](../originals/planta-mapa-original.jpg).
-- Implementação atual: `src/game/level.ts`, `src/game/story.ts` e [relatório de QA existente](QA-Demo.md). O QA legado registra um percurso completo automatizado; não equivale a um playtest público.
+- Implementação atual: `src/game/level.ts`, `src/game/story.ts` e [relatório de QA existente](../docs/QA-Demo.md). O QA legado registra um percurso completo automatizado; não equivale a um playtest público.
 - A Valve descreve a demo como uma pequena parte jogável que demonstra as mecânicas centrais e recomenda equilíbrio entre gerar interesse e não entregar a experiência inteira: [Steamworks — Demos](https://partner.steamgames.com/doc/store/application/demos).
 - A Steam exige uma página “Em breve” por pelo menos duas semanas antes do lançamento do jogo e recomenda enviar a página para revisão com sete dias úteis de antecedência: [Steamworks — Coming Soon](https://partner.steamgames.com/doc/store/coming_soon). Uma Demo tem App ID separado; a página separada é opcional e exige conteúdo específico da Demo, incluindo trailer e pelo menos cinco capturas: [Steamworks — Demos](https://partner.steamgames.com/doc/store/application/demos).
 - Wishlists ajudam a notificar interessados, mas não garantem visibilidade algorítmica; a Valve cita resposta dos jogadores — compras, jogo e avaliações — entre os sinais relevantes: [Steamworks — Visibility](https://partner.steamgames.com/doc/marketing/visibility).

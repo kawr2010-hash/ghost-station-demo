@@ -1,32 +1,42 @@
-# Decisões e questões abertas — Ghost Station
+# Decisões de escopo — Ghost Station Demo
 
-## Decisões atuais
+## Norte do projeto
 
-- Repositório GitHub **privado** durante o desenvolvimento; build/código web existente é preservado como baseline em `baseline-web/`.
-- Preservar a baseline sem alteração de código nesta etapa. Um playthrough automatizado com Chromium 151/WebGL2 ativo já chegou aos créditos; comparação espacial com o GDD/planta e playtest humano continuam necessários.
-- O alvo de validação inicial é um protótipo interno de **10–15 minutos**. Um gerador é apenas candidato para esse protótipo.
-- Decisão formal de Direção/Produção: a futura Demo pública terá **três geradores e fuga pelo sudoeste**. A faixa de **20–30 minutos é hipótese a medir em playtest humano**, não tempo validado. Não há build Steam confirmada.
-- A planta desenhada é alvo de revisão de Level Design e mapa-mestre, não a topologia da build web atual.
-- A Eco deve ser adaptativa e legível, mas predadora, não guia. O jogador deduz intenção por pistas de som, movimento e ritmo; sem barra de confiança, setas, marcador de posição ou alertas persistentes de estado oculto.
-- Controles canônicos: WASD/setas, Shift, Q, E, L/R, 1–5 e Esc. Excluir F/V/K/C do mapa de controles, prompts e “Como Jogar”.
-- O sistema de energia do GDD é progressão da estação por três geradores, em qualquer ordem, estado 0/3–3/3, cada um conta uma vez, e 3/3 libera a saída sudoeste. Não é bateria consumível; a Sala dos Sistemas não é pré-requisito de fuga no GDD.
-- A revisão do Lead mantém três geradores como intenção do jogo completo/mapa-mestre. Escopos anteriores propunham um para a Demo pública; essa alternativa foi substituída pela decisão formal de três. Os anexos do Lead seguem como propostas e não aprovam outros cortes.
+A promessa central é sobreviver a uma Eco que aprende padrões, usando leitura do espaço, gestão de ruído e escolha de rota — não reflexos rápidos nem sustos arbitrários.
 
-## Questões abertas — não decidir sem teste
+## Fases e gates
 
-1. O playtest humano confirma clareza do ciclo e qual duração emerge para a Demo de três geradores? Medir a hipótese de 20–30 min e compará-la com os 50–90 min do GDD; ajustar a duração por evidência, sem reabrir a decisão de três geradores sem nova decisão formal.
-2. O conector direto Gerador 1→Praça do blockout é válido? Ele não aparece na planta original; validar em greybox antes de aprovar a rota.
-3. Qual parte da topologia será recortada para a Demo, mantendo loops/alternativas sem prometer a planta completa como conteúdo jogável?
-4. Quanto da Eco adaptativa do GDD entra na Demo? O gap com o comportamento atual é uma diferença de design, não bug automaticamente.
-5. Como os dados de playtest humano conciliam o protótipo de 10–15 min, a hipótese da Demo de 20–30 min e a referência do GDD de 50–90 min? Acima de 2 h permanece alerta do GDD.
-6. Qual hardware real servirá para medir desempenho e quais plataformas/browser adicionais serão testados?
+1. **Protótipo interno (10–15 min):** testar se o jogador entende o objetivo, lê as pistas da Eco, aprende o custo do ruído e consegue usar ao menos uma alternativa tática. O protótipo não precisa de acabamento visual avançado.
+2. **Gate de validação:** revisar playtests e corrigir bloqueios de compreensão, navegação, justiça percebida, acessibilidade dos prompts e bugs críticos. Se o ciclo não for compreendido ou parecer injusto, iterar aqui; não avançar por calendário.
+3. **Demo pública Steam:** somente após o gate, criar uma fatia polida com três geradores, rota alternativa e fuga pelo sudoeste. A duração de 20–30 minutos é hipótese a medir em playtest humano, não compromisso; resolver a divergência com os 50–90 minutos do GDD a partir dos dados das primeiras partidas.
+4. **Expansões:** a planta completa continua sendo o mapa-mestre; áreas fora da fatia pública ficam reservadas para conteúdo futuro.
 
-## Estado de validação
+## Decisões de experiência
 
-`pnpm typecheck` isolado passou (exit 0), e 28 testes foram aprovados; a suíte termina com `EMFILE` nos watchers de preview, portanto o gate geral de QA continua aberto. No playthrough automatizado Chromium 151/WebGL2, o autopiloto percorreu três geradores, três consoles, perseguições e extração e chegou aos créditos em 5min55s de tempo de jogo. Houve 6 mortes, 7 perseguições e 1 travamento breve, sem softlock ou botão desencravar; não houve erro fatal de JS. O 403 externo do Amplitude não teve impacto. A 800×450, SwiftShader ficou em ~2,7 FPS por ser renderização de software, não medida de GPU física. Isso não valida clareza ou duração humana; playtest humano, GPU física e comparação baseline/GDD/planta seguem pendentes.
+- A Eco é adaptativa, mas suas intenções precisam ser inferíveis por pistas de áudio, rádio e ambiente.
+- A repetição de rotas cria pressão; os jogadores recebem pistas e oportunidades de mudar de plano, em vez de um aviso numérico de probabilidade.
+- Corrida gera risco sonoro; furtividade e esconderijos servem como contrajogo, não como invulnerabilidade.
+- A Demo pública tem três geradores e fuga sudoeste; o protótipo interno de 10–15 minutos testa um gerador.
+- A duração pública de 20–30 minutos é uma hipótese a validar com playtest humano, não uma promessa; manter registrada a divergência com a faixa de 50–90 minutos do GDD.
+- A ligação Gerador 1→Praça da anotação visual é nova/hipotética e precisa ser validada no greybox; a planta original prevalece como mapa-mestre.
+- O mapa prioriza loops, marcos visuais e pelo menos um desvio que contorne a rota central sob risco.
 
-Leitor de tela, hardware real e Safari/iOS/Firefox também estão pendentes. O save da baseline é local (`localStorage`), sem sincronização. Um dossiê de Godot 4.7 não contém build jogável e não representa migração aprovada.
+## Decisão formal de fluxo — após sincronização da baseline
 
-## Ideias para avaliação, não compromissos de implementação
+- Com **três geradores ativos**, a fuga sudoeste deve ser liberada pela **Sala de Espera**, conforme planta/GDD.
+- A **Sala dos Sistemas e os três consoles são opcionais**; não podem bloquear a conclusão da Demo.
+- A condição atual `systemsDistributionComplete` é uma **discrepância de fluxo confirmada, não bug**. A decisão aprova corrigi-la numa branch separada do CTO somente depois de a baseline e este pacote estarem preservados e sincronizados no remoto.
+- A implementação futura deve provar a fuga sem visitar Sistemas nem usar consoles, documentar testes e regressão e passar por revisão antes de qualquer integração. A baseline e publicação corrente ficam sem essa correção.
 
-Priorizar durante a revisão: sinais consistentes de aproximação/investigação/perseguição/resfriamento; áudio crítico mais claro que música e legível em mono; captions e equivalentes visuais por textura/pose/direção; reduzir flashes; pistas ambientais diegéticas; rota alternativa com risco e benefício legíveis; e testes de itemização/conectividade antes de expandir mapa. Nenhum item vira recurso confirmado sem implementação e QA.
+## Controles obrigatórios
+
+WASD/setas para mover; Shift para correr; Q para agachar; E para interação universal (toque ou segurar conforme a ação); L/R para alternar lanterna e rádio; 1–5 para inventário; Esc para pausar. Excluir F/V/K/C de mapas, prompts e instruções.
+
+## Hipóteses a testar, não fatos
+
+- Jogadores conseguem notar as pistas da Eco sem uma barra de confiança visível.
+- Uma rota alternativa é descoberta e escolhida quando a rota central fica perigosa.
+- A Eco parece consistente e adaptativa, não aleatória ou onisciente.
+- A sequência dos três geradores sustenta tensão sem transformar a Demo em repetição; duração e ritmo só serão avaliados com dados humanos.
+
+As metas quantitativas e a forma de medir essas hipóteses ficam no plano de testes e devem ser ajustadas com dados reais de playtest.

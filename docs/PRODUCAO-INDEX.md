@@ -1,0 +1,39 @@
+# Índice do pacote de produção
+
+## Decisão vigente
+
+ A decisão formal registrada em [Gate de contagem dos geradores](GATE-CONTAGEM-GERADORES.md) prevalece sobre propostas antigas: a Demo pública terá **três geradores em alas distintas, em qualquer ordem, e fuga sudoeste via Sala de Espera após 3/3**. Sala dos Sistemas e três consoles são opcionais. O código atual exige `systemsDistributionComplete`; é discrepância de fluxo confirmada, não bug. O CTO corrigirá em branch separada somente após a baseline estar preservada e sincronizada. O protótipo interno de 10–15 minutos usa um gerador apenas como candidato. **20–30 minutos é uma hipótese para playtest humano**, não promessa; cronometrar as primeiras partidas antes de congelar o corte.
+
+## Produção, escopo e validação
+
+- [Plano de produção](plano-de-producao.md) — fases, sequência, dependências e gates.
+- [Backlog inicial](backlog-inicial.md) — tarefas priorizadas e responsáveis.
+- [Ordens de trabalho](ordens-de-trabalho.md) — entregas delegáveis por função.
+- [Decisões e escopo](decisoes-e-escopo.md) — registro de limites e escolhas vigentes.
+- [Riscos e decisões](riscos-e-decisoes.md) — riscos abertos e respostas.
+- [Plano de testes](plano-de-testes.md) — casos e observações para validação.
+- [Validação e aceite](validacao-e-aceite.md) — critérios de conclusão e distinção entre QA e playtest.
+- [Publicação Steam](publicacao-steam.md) e [Demo Steam](DEMO-STEAM.md) — preparação de build e página.
+- [Protótipo interno](PROTOTIPO-INTERNO.md) — fatia de 10–15 minutos para validar o ciclo.
+- [Hospedagem pública](hospedagem-publica.md) — GitHub Pages sem custo para repositório público, limites, ausência de claim e ressalva dos seis meses.
+
+## Design, mapa e referências
+
+- [Design da Demo](design-da-demo.md) — objetivo, fluxo, escopo, controles e uso da planta.
+- [Escopo e mapa](escopo-e-mapa.md) — recorte de conteúdo e relação com o mapa-mestre.
+- [Planta-mestre](PLANTA-MESTRA.md), [diagrama editável](PLANTA-MESTRA.mmd) e [anotação de blockout](PLANTA-MESTRA-BLOCKOUT-AMBIENTES.png).
+- [Revisão do Lead Game Designer](revisao-de-design.md) — última versão preservada byte a byte (SHA-256: `5026cc9e3958b1a59605a97bf1df36bc96d6d37418b2075392d722c8173105af`). Separa o autopiloto histórico que chegou aos créditos do reteste do harness com `E` (0/12 extrações, seis marcos e interrupção antes dos geradores) e do smoke test manual parcial perto do armário (Esc/“Desencravar” recuperou a sessão, sem avançar o objetivo do posto); estes relatos não são playtest humano nem falha confirmada. Mantém a direção aprovada: 3/3 libera a fuga sudoeste via Sala de Espera; Sistemas e consoles são opcionais. A discrepância `systemsDistributionComplete` será corrigida somente em branch futura, após sincronizar a baseline. Nada disso altera a build atual.
+- [Ideias priorizadas](ideias-priorizadas.md) — propostas para avaliação, não compromissos automáticos.
+- [Propostas preexistentes do LD](../proposals/README.md) e [blockout proposto](blockout-proposto.md) — preservados como insumos; não substituem a decisão formal nem a revisão mais recente acima.
+- Referências-fonte: [GDD](../reference/ghost-station-gdd.pdf) e [planta original](../reference/ghost-station-map-original.jpg).
+
+Registros preexistentes do remoto: [playthrough automatizado](playthrough-automatizado.md), [estado de baseline-web](estado-da-baseline-web.md) e [ritmo/duração](ritmo-e-duracao.md). Trate-os como históricos quando divergirem dos registros atuais em [estado da baseline](ESTADO-BASELINE.md) e [gate de QA](GATE-CONTAGEM-GERADORES.md).
+
+## Baseline e estado técnico
+
+- [Inventário da baseline](inventario-baseline.md), [estado e lacunas](ESTADO-BASELINE.md), [arquitetura e Eco](arquitetura-e-eco.md).
+- [Snapshot seletivo da baseline Three.js](../baseline/threejs-before-demo-review/SNAPSHOT.md) e [código-fonte copiado](../baseline/threejs-before-demo-review/).
+- A pasta remota preexistente [`baseline-web/`](../baseline-web/) foi mantida; auditoria de conteúdo encontrou 81/108 arquivos da origem, 27 ausentes e diferenças em `README.md`/`.gitignore`. Ela não é o snapshot fiel auditado desta entrega nem a origem do workflow de publicação.
+- [QA legado](../baseline/threejs-before-demo-review/docs/QA-Demo.md) é evidência histórica, não playtest humano nem aprovação de release. Suas capturas e dados auxiliares em `docs/qa/` foram deliberadamente excluídos do snapshot; por isso, links de imagem/dados internos desse relatório podem não abrir. A execução automatizada mais recente e os limites de desempenho estão registrados em `ESTADO-BASELINE.md` e `GATE-CONTAGEM-GERADORES.md`.
+
+A pasta original da baseline foi mantida sem alterações. Nenhum documento afirma que haja build Steam pronta, duração humana validada ou teste em GPU física.

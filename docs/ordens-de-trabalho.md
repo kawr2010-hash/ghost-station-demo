@@ -1,43 +1,42 @@
-# Ordens de trabalho — Ghost Station
+# Ordens de trabalho — grupos de Ghost Station
 
-**Ordem geral:** manter o repositório privado e preservar a baseline web, sem alterações de código ou migração nesta etapa. O autopiloto em Chromium 151/WebGL2 concluiu o percurso em 5min55s (3 geradores, 3 consoles, perseguições e extração); houve 6 mortes, 7 perseguições e 1 travamento breve, sem softlock/desencravar. Em 800×450, SwiftShader ficou em ~2,7 FPS por software. Isso não substitui playtest humano nem mede GPU física. Comparar baseline/GDD/planta e medir em humanos o protótipo de um gerador (10–15 min) e a hipótese 20–30 min da futura Demo de três geradores/fuga sudoeste.
+As ordens abaixo refletem as decisões atuais. Nenhum grupo deve tratar o gate de validação como aprovação antecipada de lançamento.
 
 ## Design e Level Design
 
-- Comparar a planta original com a topologia atual da build web e registrar diferenças, sem fingir que a build já segue o desenho.
-- Revisar o blockout anexado como hipótese não aprovada; confirmar cada adjacência e, em especial, validar ou remover o conector hipotético Gerador 1→Praça.
-- Manter como referência do GDD a progressão de energia 0/3–3/3 por três geradores em qualquer ordem; não modelar energia como bateria nem adicionar Sala dos Sistemas como requisito de fuga.
-- O protótipo interno usa um gerador. A decisão formal para a futura Demo Steam é três geradores e fuga sudoeste; validar recorte e clareza sem reabrir esse escopo por inferência.
-- Propor fluxo com objetivo macro de restaurar energia e escapar, uma rota alternativa relevante e final claro; registrar hipóteses separadas de decisões.
+- Especificar o ciclo do protótipo de 10–15 min e a fatia proposta para a Demo pública; 20–30 min é hipótese para playtest, não compromisso.
+- Usar a planta como mapa-mestre; definir o recorte, marcos de orientação, loops e o desvio alternativo.
+- Criar objetivo macro único de restaurar energia e escapar, com começo, meio e encerramento legíveis.
+- Atualizar todos os prompts e “Como Jogar” aos controles aprovados; retirar F/V/K/C.
+- Distinguir decisões fechadas de hipóteses a validar.
 
-## Sistemas/IA
+## Sistemas e IA
 
-- Descrever o comportamento da IA atual sem classificá-lo como bug: awareness visual contínua para chase, emboscada após três entradas na mesma zona em 45 s e busca por cerca de 6 s.
-- Separar esse comportamento da proposta do GDD: confiança por setor (~85% limiar interno), ruído/visitas, previsão da quarta entrada, isca/ancoragem e perda de pressão sem estímulos perto de 25 s.
-- Especificar investigação por ruído sem visão, perseguição somente após percepção real, busca sem countdown, sem teleporte, onisciência ou caminho através de paredes.
-- Entregar recomendação de escopo e testes; não implementar nem substituir sistemas nesta etapa.
+- Depois que o snapshot e o pacote estiverem preservados/sincronizados no remoto, abrir branch separada para fazer 3/3 geradores liberarem a fuga sudoeste via Sala de Espera sem exigir Sala dos Sistemas nem os três consoles; a dependência `systemsDistributionComplete` atual é discrepância de fluxo aprovada para correção, não bug.
+- Validar fuga sem entrar em Sistemas/usar consoles, documentar testes e regressão e solicitar revisão antes de integrar. Não editar a baseline nem misturar a branch na publicação corrente.
+- Especificar a Eco por estados/pistas compreensíveis: investigação de ruído, busca, perda de interesse e perseguição.
+- Garantir que a adaptação responda a padrões sem teletransporte, detecção injusta ou previsões impossíveis de ler.
+- Definir telemetria mínima para repetições de rota, ruído, uso de esconderijo e leitura de pistas.
+- Evitar expor porcentagens internas como substituto de comunicação diegética.
 
-## Level Art, áudio e acessibilidade
+## Level Art e Áudio
 
-- Usar a planta como alvo de revisão, não como descrição da build web existente.
-- Priorizar marcos, loops e rota de volta; rejeitar adjacências não comprovadas até validação.
-- Tratar a Eco como predadora, não guia: sem setas, barra numérica, marcador de posição ou alerta persistente de estado oculto.
-- Propor gramática de som/movimento/ritmo; música cede a SFX críticos e a mixagem permanece legível em mono.
-- Planejar captions e equivalentes visuais por textura, pose e direção, sem depender apenas de cor ou pan; reduzir flashes. Marcar tudo como direção proposta até implementação e teste.
+- Propor marcos visuais e sinalização diegética para objetivo, bloqueios, energia e retorno à saída.
+- Preparar vocabulário de áudio/radio para localização e intenção aproximada da Eco.
+- Manter a rota alternativa perceptível, mas não sinalizada como rota sempre segura.
+- Priorizar legibilidade e desempenho antes de acabamento de áreas que não entram na fatia.
 
-## QA/Playtest
+## QA e Playtest
 
-- Usar o registro automatizado Chromium 151/WebGL2 como smoke até créditos; realizar playtest humano sem coaching e repetir em GPU física. O harness anterior `AllowWebgl2:false` não contradiz a execução posterior.
-- Revalidar a suíte que termina em `EMFILE` no watcher de preview; o `typecheck` passou isoladamente, mas o gate geral não está limpo.
-- Cobrir distribuição de itens, ordem variável dos três geradores, contagem 0/3–3/3, conectividade, loops e softlocks; distinguir comportamento da baseline de critérios propostos pelo GDD.
-- Testar a 3ª passagem dentro de 45 s e a 4ª entrada; repetir sem visão e com contato visual; comparar busca atual (~6 s) com proposta GDD (~25 s sem estímulos, sem countdown).
-- Testar mortes, reinícios, armários, iscas, mortes/respawn, rota alternativa, saída e duração; guardar resultados como metas de teste, não como resultados observados.
-- Cobrir leitor de tela, hardware real, Safari/iOS/Firefox como pendências.
+- Executar primeiro o protótipo interno em sessões curtas e registrar observações, sem ensinar a solução antes da tentativa.
+- Testar controles, compreensão do objetivo, leitura da Eco, custo de ruído, esconderijos, rota alternativa, bloqueios e saída.
+- Separar falha de design, bug e falta de instrução; reportar severidade, passos de reprodução e impacto.
+- LD registra o relato de smoke test parcial perto do armário; CTO tenta reproduzir em cópia isolada com posição e ações exatas, testa Esc/“Desencravar” e tenta concluir o objetivo do posto. Até a reprodução, manter como observação aberta, não playtest humano/falha confirmada; baseline intacta.
+- Recomendar avançar à Demo pública apenas se os critérios iniciais do plano de testes forem atendidos e não houver bloqueadores críticos.
 
-## Produção/Release
+## Produção e Release
 
-- Guardar no repositório privado a baseline, originais, decisões, blockout não aprovado, resultados e versões dos documentos.
-- Manter a distinção entre baseline web jogável, proposta de Godot 4.7 sem build e futura Demo Steam ainda não confirmada.
-- Coordenar os gates: QA sem `EMFILE` → comparação baseline/GDD/planta → protótipo humano de 10–15 min com um gerador → playtest humano da versão futura de três geradores e fuga sudoeste; medir duração contra a hipótese 20–30 min e o GDD 50–90 min.
-- Tratar 20–30 min como hipótese, não como resultado; acima de 2 h permanece alerta do GDD. O percurso automatizado de 5min55s não substitui duração humana.
-- Não marcar data, orçamento, engine ou publicação como compromisso sem decisão registrada.
+- Após conferir snapshot, documentos e ausência de segredos, tornar o repositório público conforme autorização do proprietário; manter sem despesas e deixar explícito que o host não garante seis meses. Versionar decisões e documentos; não publicar builds ou correções de branch sem os gates correspondentes.
+- Coordenar dependências e gates; não prometer data, escopo comercial, engine ou lançamento sem decisão registrada.
+- Depois do gate, preparar a checklist da Demo Steam com duração definida após playtest (20–30 min é hipótese): estabilidade, onboarding, rota alternativa, encerramento e comunicação da página.
+- Registrar mudanças de escopo em `docs/decisoes-e-escopo.md` antes de atualizar tarefas derivadas.

@@ -1,74 +1,47 @@
-# Ghost Station — Demo
+# Ghost Station — planejamento da Demo
 
-Dossiê privado de pré-produção, baseline web e validação da futura Demo. O projeto já tem uma build web jogável preservada em [`baseline-web/`](baseline-web/), feita com Three.js, TypeScript e Vite. Ela **não é uma build Steam**. Não há migração aprovada para Godot.
+> **Repositório de coordenação autorizado a ficar público sem custos após auditoria final.** O snapshot fiel desta entrega está em `baseline/threejs-before-demo-review/` e preserva o projeto Three.js/TypeScript/Vite anterior à revisão da Demo, sem dependências instaladas, exports gerados ou segredos. A pasta original da equipe foi mantida intacta. O remoto já continha `baseline-web/`; ela foi preservada como legado, mas a auditoria encontrou 81/108 arquivos de origem, 27 ausentes e diferenças em `README.md`/`.gitignore`, portanto não é a cópia fiel nem o alvo de publicação desta entrega.
 
-## Direção e estágios
+## A proposta
 
-O objetivo é testar Ghost Station como survival horror psicológico em primeira pessoa, em que o jogador lê e manipula o foco da Eco por som, movimento, ritmo e escolha de rota. O primeiro marco é um protótipo interno de **10–15 minutos**, com um gerador. A decisão formal de escopo para a futura Demo pública da Steam é **três geradores e fuga pelo sudoeste**. A faixa de **20–30 minutos é hipótese**, a medir com playtest humano; não significa que a build atual esteja pronta para a Steam.
+Um survival horror de metrô em que o jogador aprende a **ler a Eco** — por sons, sinais de luz e pelo contexto — para criar uma distração, se esconder, cumprir objetivos e escapar. A Eco é predadora, não guia: não se revela sua posição ou estado exatos no HUD.
 
-A planta completa é o mapa-mestre de revisão/expansão, mas a topologia da build web atual ainda não a segue. O estudo de blockout em [`proposals/`](proposals/) é uma proposta não aprovada; a ligação Gerador 1–Praça precisa de validação. Preserve a baseline sem alterações nesta etapa.
+## Escopo em validação
 
-## GDD versus recorte da Demo
+- **Protótipo interno:** sessão de 10–15 minutos para validar o ciclo principal. Um gerador é apenas candidato para isolar o teste; se a sessão terminar nele, identificá-la como modo autônomo/truncado, não como a extração completa prevista no GDD.
+- **Demo pública na Steam:** decisão criativa final: três geradores em alas distintas, em qualquer ordem, e fuga sudoeste após todos. A meta de 20–30 minutos é hipótese para playtest, não compromisso; o GDD descreve 50–90 minutos. Cronometrar as primeiras partidas humanas antes de congelar o corte.
+- **GDD e mapa-mestre:** a planta enviada é o mapa-mestre; o layout implementado e a condição de saída atual diferem. Decisão formal: após 3/3 geradores, fugir pelo sudoeste via Sala de Espera; Sala dos Sistemas e três consoles são opcionais. O código atual exige `systemsDistributionComplete`; isso é discrepância de fluxo confirmada, não bug. CTO fará a correção só em branch separada após sincronizar a baseline.
+- **Tecnologia:** preservar a baseline web existente. Não migrar para Godot nem abrir protótipo paralelo. Qualquer decisão de empacotamento para Steam deve vir após prova técnica e escopo aprovado.
 
-O GDD descreve energia como progresso da estação por três geradores em extremidades distintas, em qualquer ordem: estado 0/3–3/3; cada gerador conta uma vez; 3/3 restaura energia e libera a saída sudoeste. Isso não é uma bateria do jogador e o GDD não exige a Sala dos Sistemas para fugir. A Direção/Produção formalizou três geradores e saída sudoeste para a Demo futura; o protótipo interno usa um gerador.
+Consulte o [índice do pacote de produção](docs/PRODUCAO-INDEX.md), além do [inventário da baseline](docs/inventario-baseline.md), [escopo e mapa](docs/escopo-e-mapa.md), [plano de produção](docs/plano-de-producao.md), [backlog](docs/backlog-inicial.md), [validação e aceite](docs/validacao-e-aceite.md), [registro do gate de contagem](docs/GATE-CONTAGEM-GERADORES.md), [planta-mestre](docs/PLANTA-MESTRA.md), [plano de testes](docs/plano-de-testes.md), [Demo Steam](docs/DEMO-STEAM.md), [protótipo interno](docs/PROTOTIPO-INTERNO.md), [revisão de design do LD](docs/revisao-de-design.md) e [ideias priorizadas](docs/ideias-priorizadas.md). As referências originais GDD e planta estão em [`reference/`](reference/).
 
-O GDD original indica 50–90 minutos e alerta acima de 2 horas. A faixa de 20–30 minutos da Demo é hipótese a medir por playtest humano e comparar com a referência do GDD para decidir por dados; o tempo de execução automatizada não mede duração ou clareza humana.
-
-## Propostas do Lead e decisão vigente
-
-A revisão do Lead mantém **três geradores como intenção do jogo completo e do mapa-mestre**. A alternativa anterior de um gerador na Demo Steam foi substituída pela decisão formal de três; os dois anexos do Lead permanecem preservados como propostas, não como aprovação de seus demais cortes. Um gerador é o escopo do protótipo interno. Detalhes em [`proposals/README.md`](proposals/README.md).
-
-## Baseline web: estado factual
-
-- Código-fonte preservado em `baseline-web/`; save local via `localStorage`, sem sincronização entre dispositivos.
-- O mapa da build atual ainda não segue a planta desenhada.
-- A build web é jogável; não há build Steam confirmada nem versão jogável em Godot 4.7. Godot aparece em um dossiê de planejamento, sem migração aprovada.
-- `pnpm typecheck` isolado passou (exit 0); 28 testes foram aprovados, mas a suíte termina com `EMFILE` nos watchers do preview, então o gate geral de QA continua aberto.
-- Playthrough automatizado em Chromium 151/WebGL2 ativo: título/objetivo abriram, W moveu o personagem, e o autopiloto passou por 3 geradores, 3 consoles, perseguições e extração, chegando aos créditos em 5min55s de tempo de jogo. Observou 6 mortes, 7 perseguições e 1 travamento breve; sem softlock ou botão desencravar. Sem erro fatal de JS; um 403 externo do Amplitude não teve impacto. Em 800×450 com SwiftShader: ~2,7 FPS por renderização de software, não medição de GPU física.
-- Esse percurso automatizado não valida clareza humana, duração de jogadores nem FPS em GPU física. Playtest humano e avaliação em GPU física seguem pendentes. Um harness anterior bloqueou WebGL2; a execução posterior o superou naquele ambiente.
-- Leitor de tela, hardware real e testes em Safari/iOS/Firefox continuam pendentes.
-- A build atual usa awareness visual contínua para chase, emboscada após três entradas na mesma zona em 45 s e busca de cerca de 6 s. A proposta do GDD de confiança por setor, previsão da quarta entrada e busca perto de 25 s é um gap de design a avaliar, não um bug automaticamente.
-
-## Eco e acessibilidade — direção proposta
-
-A Eco deve ser uma predadora adaptativa, não um guia. Evitar setas, barras numéricas, marcadores de posição e alertas persistentes de estados ocultos. Pistas de som, movimento e ritmo devem permitir inferir aproximação, investigação, perseguição e perda de interesse; ruído sem contato visual leva à investigação, e perseguição depende de percepção real. Evitar conhecimento perfeito, teleporte ou contorno através de paredes.
-
-Como proposta de acessibilidade, música cede aos efeitos críticos, a mixagem continua legível em mono, captions e sinais visuais usam textura/pose/direção sem depender só de cor ou panorâmica, e flashes são reduzidos. Essas diretrizes ainda precisam de implementação e teste.
-
-## Controles canônicos
+## Controles esperados
 
 | Ação | Controle |
 |---|---|
 | Mover | WASD ou setas |
 | Correr | Shift |
 | Agachar | Q |
-| Interação universal | E — toque ou segurar conforme a ação |
-| Lanterna / rádio | L / R |
+| Interação universal (toque/manter conforme o contexto) | E |
+| Alternar lanterna | L |
+| Alternar rádio | R |
 | Inventário | 1–5 |
 | Pausar | Esc |
 
-Não usar F/V/K/C no mapa principal de controles, prompts ou “Como Jogar”.
+**F, V, K e C não devem aparecer** no mapa de controles, prompts nem tutoriais. Auditar a baseline antes de afirmar que todos os textos e bindings foram atualizados.
 
-## Arquivos principais
+## Responsabilidades e sequência
 
-- [`docs/estado-da-baseline-web.md`](docs/estado-da-baseline-web.md) — fatos, lacunas e estado de QA.
-- [`docs/design-da-demo.md`](docs/design-da-demo.md) — fluxo, experiência e hipóteses.
-- [`docs/plano-de-producao.md`](docs/plano-de-producao.md) — plano consolidado de produção e gates.
-- [`docs/plano-de-testes.md`](docs/plano-de-testes.md) — regressão da baseline, hipóteses do GDD e gates.
-- [`docs/playthrough-automatizado.md`](docs/playthrough-automatizado.md) — condições e resultados exatos do autopiloto, separados da validação humana.
-- [`docs/decisoes-e-escopo.md`](docs/decisoes-e-escopo.md) — decisões vigentes e questões ainda bloqueadas.
-- [`docs/validacao-e-aceite.md`](docs/validacao-e-aceite.md) — critérios e estado de validação.
-- [`docs/escopo-e-mapa.md`](docs/escopo-e-mapa.md) — planta-mestre, recorte, decisões de geradores e blockout.
-- [`docs/ordens-de-trabalho.md`](docs/ordens-de-trabalho.md) — ordens atualizadas para os grupos.
-- [`docs/backlog-inicial.md`](docs/backlog-inicial.md) — etapas e tarefas por gate.
-- [`docs/arquitetura-e-eco.md`](docs/arquitetura-e-eco.md) — direção técnica conceitual, não implementação.
-- [`docs/riscos-e-decisoes.md`](docs/riscos-e-decisoes.md) — riscos e mitigações vigentes.
-- [`docs/publicacao-steam.md`](docs/publicacao-steam.md) — checklist futuro, não status de prontidão.
-- [`docs/blockout-proposto.md`](docs/blockout-proposto.md) — proposta visual não aprovada.
-- [`docs/ritmo-e-duracao.md`](docs/ritmo-e-duracao.md) — diferença entre duração do GDD, protótipo e Demo futura.
-- [`reference/`](reference/) — GDD original e planta original, preservados sem alterações.
-- [`proposals/`](proposals/) — blockout e documentos do Lead, preservados como propostas não aprovadas.
+- **LD:** sobrepor planta, GDD e mapa implementado; fechar rota, salas e onboarding.
+- **CTO:** conduzir inventário técnico, preparar ambiente WebGL2 compatível e validar o ciclo/sinais audiovisuais na baseline.
+- **EP:** coordenar gates, responsáveis e playtest; registrar decisões sem assumir custo externo.
 
-## Privacidade e estado
+O reteste corrigido foi concluído apenas no clone isolado: **0/12 extrações**. As 12 execuções avançaram pelos seis marcos iniciais até `eco.discover`, mas pararam em `hold:vent.crank`, antes dos geradores; o relatório soma 870 mortes e nenhum `stuckEvent`/`navFail`. O harness passou a usar `E`, mas ainda não completou o objetivo. Isso não mede usabilidade humana nem prova que jogadores não conseguem avançar. O primeiro 0/12 com `F` era falha do harness; o gate continua aberto e requer diagnóstico do bot e validação interativa/humana.
 
-O repositório permanece privado durante o desenvolvimento. O pacote não confirma publicação, aprovação da Steam, data de lançamento, migração de engine nem aprovação do blockout.
+Separadamente, a checagem manual mais recente foi um **smoke test parcial**: o personagem ficou preso perto do armário; Esc abriu a pausa e “Desencravar” recuperou a sessão, mas o objetivo do posto não avançou. O LD registrará o caso e o CTO tentará reproduzi-lo com posição/ações exatas e avançar o objetivo. É observação aberta, não playtest humano nem falha confirmada; a baseline não foi alterada.
+
+A sequência é **snapshot/inventário → comparação de mapa e ciclo → protótipo interno → playtest humano cronometrado → corte/duração → produção/QA/build → materiais Steam**. Em Chromium 151 com WebGL2, a build abriu; título e movimento W funcionaram, sem erro JavaScript fatal. O autopiloto percorreu três geradores, três consolas, perseguições e extração até os créditos em **5min55s**, com 6 mortes, 7 perseguições e um travamento breve; o relato não encontrou softlock e não houve botão de desencravar. O pedido de Amplitude retornou 403, sem bloquear o jogo. Esses dados são de automação, não duração de iniciante nem prova de clareza. Os ~2,7 FPS em 800×450 foram medidos com SwiftShader/software, não em GPU física. Uma tentativa anterior em outro ambiente falhou com `AllowWebgl2:false`; essa limitação não impediu a execução no Chromium compatível. Ainda não houve playtest humano. Separadamente, `pnpm typecheck` terminou com código 0; a suíte aprova 28 testes, mas `pnpm test && pnpm typecheck` para no watcher de preview com `EMFILE`, inclusive com uma worker e limite de arquivos maior. QA permanece parcial.
+
+## Repositório e estado
+
+O snapshot da baseline fica em [`baseline/threejs-before-demo-review/`](baseline/threejs-before-demo-review/), separado das referências e do planejamento. Ele não é uma versão aprovada para Steam nem prova de QA/playtest. A publicação atual, se habilitada, permanece esse snapshot sem a futura correção de fluxo; a branch do CTO não será integrada nem publicada antes de regressão e revisão. Se as primeiras partidas humanas excederem a hipótese de 20–30 minutos, cortar primeiro corredores/conteúdo lateral, preservando os três geradores; se pistas forem confusas, ajustar áudio/onboarding antes de revelar estado da Eco no HUD. Nenhum orçamento externo foi comprometido.

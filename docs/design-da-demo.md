@@ -1,68 +1,131 @@
-# Ghost Station — design da Demo
+# Ghost Station — Design da demo
 
-## Status e promessa
+## Pitch
 
-Há uma baseline web jogável em Three.js/TypeScript/Vite. O mapa atual não segue a planta enviada; não há build Steam confirmada nem migração aprovada para Godot. Este documento descreve direção e hipóteses — não recursos já implementados.
+Um survival horror psicológico e stealth em primeira pessoa, ambientado em um metrô subterrâneo sem energia. O jogador precisa restaurar a energia e escapar enquanto a Eco observa seus hábitos, reage às rotas e ao ruído e transforma um espaço familiar em uma ameaça legível, mas imprevisível.
 
-A promessa é um survival horror psicológico em primeira pessoa: o jogador restaura a energia e tenta escapar enquanto a Eco, uma predadora adaptativa, reage às rotas, aos hábitos e ao ruído. A experiência deve premiar leitura, escolha espacial e contrajogo, não alertas que conduzem o jogador.
+## Promessa da experiência
 
-## Durações por escopo
+- **Tensão compreensível:** a Eco não age de forma aleatória ou injusta; o ambiente, o áudio e o rádio antecipam mudanças de risco.
+- **Escolhas de deslocamento:** correr é rápido e ruidoso; agachar é silencioso e lento; rotas alternativas mudam a exposição ao perigo.
+- **Informação com custo:** relógio, lanterna, rádio, ruídos e sinais ambientais ajudam a formar uma leitura incompleta do espaço.
+- **Escopo concentrado:** uma missão clara, uma progressão curta e um final inequívoco.
 
-- **Protótipo interno:** 10–15 minutos, com um gerador, para validar o ciclo.
-- **Demo pública Steam:** decisão formal de escopo — três geradores e fuga pelo sudoeste. A faixa de 20–30 minutos é hipótese, a medir com playtest humano; ainda não existe build Steam confirmada.
-- **GDD original:** 50–90 minutos, com acima de 2 horas como alerta, descreve a visão ampliada. Comparar esses dados com a hipótese de 20–30 minutos e decidir a duração por evidência humana; ver [`ritmo-e-duracao.md`](ritmo-e-duracao.md).
+## Decisões fechadas e hipóteses de teste
 
-## Energia: regra de referência do GDD
+### Decisões fechadas
 
-O GDD descreve progressão da estação por **três geradores nas extremidades**, em qualquer ordem. Cada gerador conta uma vez; o estado evolui de 0/3 a 3/3; ao chegar a 3/3, a energia volta e a saída sudoeste é liberada. Cada ativação provoca ruído crítico. Energia não é um recurso consumível do jogador, e a Sala dos Sistemas não é pré-requisito de extração no GDD.
+- Objetivo macro único: **ativar os três geradores em alas distintas, em qualquer ordem, e escapar pela saída sudoeste**.
+- Cenário: metrô subterrâneo sem energia, em primeira pessoa.
+- A Eco é adaptativa, baseada em rotas usadas, ruído e hábitos, com comportamento comunicado por pistas.
+- O protótipo interno de 10–15 minutos usa **um gerador como candidato** para testar o ciclo, não como escopo da Demo pública.
+- A Demo pública para Steam inclui os **três geradores**, em qualquer ordem, e fuga sudoeste após 3/3.
+- Os **20–30 minutos são uma hipótese de playtest humano**, não uma duração validada ou promessa; cronometrar as primeiras partidas antes de congelar o corte.
+- A planta completa é o **mapa-mestre** para expansões, não um compromisso de conteúdo da demo.
+- Controles e nomenclatura seguem a seção própria deste documento.
 
-A decisão de três geradores na futura Demo mantém a intenção do GDD/mapa-mestre. O protótipo interno usa um; a alternativa anterior de um gerador para a Demo pública foi substituída e não é o escopo vigente. A baseline atual segue sendo apenas baseline web, não a implementação aprovada da futura Demo.
+### Hipóteses a testar
 
-## Ciclo proposto
+- O jogador entende a relação entre repetição de rotas, ruído e risco sem ver porcentagens ou regras invisíveis.
+- Pistas de áudio, rádio e ambiente oferecem informação suficiente para que a Eco pareça ameaçadora, mas justa.
+- O ciclo observar → escolher rota → administrar ruído → esconder-se/avançar → interpretar consequências sustenta 10–15 minutos sem fadiga.
+- Uma única rota alternativa, quando relevante para o objetivo, produz decisão real em vez de apenas um desvio cosmético.
+- O onboarding diegético ensina controles e leitura do espaço sem interromper a tensão.
 
-1. Ler o espaço por marcos, som, movimento, luz e rádio.
-2. Escolher entre rota principal, desvio ou espera; administrar ruído, corrida, agachamento e itens.
-3. Usar isca, armário ou mudança de plano como contrajogo.
-4. Cumprir o objetivo de energia, perceber a mudança no estado da estação e alcançar a saída.
-5. Encerrar com um final claro, sem depender de walkthrough ou explicação oral.
+## Ciclo de jogo
 
-## Planta e blockout
+1. **Ler o espaço:** identificar sons, luzes, sinais, relógio, bloqueios e atividade da Eco.
+2. **Escolher um caminho:** decidir entre uma rota conhecida, uma alternativa ou uma pausa para observar.
+3. **Administrar exposição:** alternar caminhada, corrida e agachamento; controlar o ruído e o uso da lanterna/rádio.
+4. **Reagir:** esconder-se em armários, usar iscas sonoras, esperar uma janela ou mudar de direção.
+5. **Confirmar progresso:** interagir com o objetivo, interpretar a resposta do ambiente e atualizar o plano de fuga.
+6. **Escapar ou recomeçar o trecho:** o final comunica claramente sucesso; uma falha deve apontar a causa por sinais observáveis.
 
-A planta original é o mapa-mestre de revisão e expansão, não a topologia atual da build web. O estudo em [`blockout-proposto.md`](blockout-proposto.md) não está aprovado. Ele ilustra uma rota compacta com Serviço, Som/Gerador 1, Praça, Ventilação/Segurança e Espera/Saída; a ligação direta **Gerador 1→Praça** não aparece na planta original e precisa ser validada em greybox. Se não for sustentada pela topologia, redesenhar a rota.
+## Fluxo da demo: início, meio e fim
 
-## Eco — proposta, não implementação
+### Início — orientação e primeiro risco
 
-O GDD propõe confiança por setor, influência de ruído/visitas, limiar crítico interno (~85%), previsão da quarta entrada, iscas/ancoragem e queda gradual de pressão após cerca de 25 segundos sem estímulos. A direção é uma predadora que reage ao mundo, não um guia:
+O jogador começa em uma área de serviço próxima à saída sul, com a estação sem energia. Um onboarding diegético apresenta movimento, interação universal, lanterna/rádio, leitura do relógio e a diferença entre deslocamento ruidoso e silencioso. Um primeiro sinal da Eco estabelece que o perigo responde ao som e à presença, sem revelar regras numéricas.
 
-- Sem setas, barra numérica de confiança, marcador de posição ou alertas persistentes sobre estado oculto.
-- Pistas de som, movimento e ritmo devem deixar inferir aproximação, investigação, perseguição e perda de interesse.
-- Ruído sem contato visual deve levar à investigação; perseguição exige percepção real. Contato visual durante uma interceptação pode mudar investigação para perseguição.
-- Evitar teleporte, onisciência, caminho através de paredes ou emboscada sem oportunidade de reação.
-- A busca deve esfriar perto de 25 segundos sem estímulos, sem countdown explícito.
+### Meio — restauração da energia
 
-A baseline atual é diferente: awareness visual contínua para chase, emboscada após três entradas na mesma zona em 45 segundos e busca de cerca de 6 segundos. Essa diferença é um gap de design a decidir após testar a baseline, não um bug automaticamente.
+A exploração conecta a praça central às alas da estação. Na Demo pública, o jogador localiza e ativa **três geradores separados, em qualquer ordem**; a progressão 0/3–3/3 restaura a energia e libera a fuga sudoeste. Para o protótipo interno, um único gerador é somente candidato para isolar o ciclo. A Sala de Som pode apoiar pistas e iscas quando fizer sentido no greybox, sem tornar-se requisito adicional de conclusão.
 
-## Áudio e acessibilidade — direção proposta
+A progressão oferece uma **rota principal** e uma **rota alternativa significativa**, com diferenças de ruído, exposição e informação. Repetir a mesma rota aumenta sinais de atenção da Eco; variar o caminho, observar e reduzir ruído são respostas possíveis. O jogo comunica a mudança por áudio, rádio, ambiente e comportamento, não por porcentagens invisíveis.
 
-Música deve ceder a efeitos críticos; a mixagem precisa continuar legível em mono. Captions e pistas visuais alternativas devem usar textura, pose e direção, sem depender apenas de cor ou panorâmica. Reduzir flashes. Leitor de tela, hardware real e Safari/iOS/Firefox seguem como testes pendentes; essas recomendações ainda precisam ser implementadas e validadas.
+### Fim — fuga e encerramento
 
-## Controles canônicos
+Após ativar os três geradores, o espaço muda de forma legível: iluminação, sistemas e sons confirmam o avanço. A saída no sudoeste fica disponível, e o jogador atravessa a consequência final da escolha de rota até um encerramento claro de fuga. A Demo não promete múltiplos finais nem uma campanha completa.
+
+## Escopo do protótipo interno — 10–15 min
+
+O protótipo deve validar apenas o ciclo principal:
+
+- um trecho navegável do metrô com praça central e conexões essenciais;
+- um gerador como candidato de teste, em vez dos três objetivos da Demo pública;
+- uma rota alternativa identificável;
+- Eco em estado de perseguição/pressão limitado, com sinais claros de causa e consequência;
+- ruído de corrida, agachamento silencioso, armários, relógio, iscas sonoras e interação universal;
+- onboarding diegético mínimo;
+- início, progressão e final de teste, sem compromisso com acabamento ou conteúdo de expansão.
+
+## Escopo da Demo pública Steam — duração a medir
+
+A Demo amplia o protótipo sem mudar seu objetivo macro:
+
+- três geradores em alas distintas, concluíveis em qualquer ordem;
+- energia restaurada em 3/3 e fuga pela saída sudoeste;
+- uma rota alternativa significativa entre áreas do mapa;
+- exploração controlada das zonas necessárias;
+- Eco adaptativa com pistas de áudio, rádio e ambiente;
+- final claro de fuga;
+- apresentação e polimento suficientes para uma experiência pública curta.
+
+Ficam fora do compromisso: campanha completa, múltiplos objetivos macro, múltiplos finais, sistemas de progressão permanentes e conteúdo adicional não necessário para validar a experiência.
+
+## Mapa-mestre e uso por zonas
+
+A planta completa organiza futuras expansões e serve como referência espacial; a demo usa somente um recorte funcional.
+
+- **Sul — Sala de Serviço 1:** origem candidata para a fatia inicial e orientação.
+- **Centro — Bilheteria, Lojinhas e Praça de Alimentação:** nó de leitura e decisão entre caminhos.
+- **Noroeste — Gerador 2, Servidores e Plataforma dos Trens:** uma das alas de objetivo e ligação à estação.
+- **Leste — Segurança, Ventilação e Armazém:** espaços de circulação, escuta e rota alternativa.
+- **Sudeste — Gerador 1 e Sala de Som:** uma das alas de objetivo e possível referência para pistas/isca.
+- **Sudoeste — Gerador 3, Sala de Espera e Saída:** ala do terceiro objetivo e destino de fuga após 3/3.
+- A ligação direta **Gerador 1→Praça** da anotação visual é nova/hipotética; validar no greybox antes de adotá-la.
+
+## Onboarding diegético
+
+O ensino acontece por necessidade imediata e por elementos do cenário: sinalização de serviço, luzes de emergência, mensagens no rádio, sons de sistemas desligados e objetos interagíveis. O jogador aprende primeiro a se mover e interagir, depois a distinguir corrida de agachamento, e então a relacionar ruído, esconderijo e rota. Cada instrução deve ser curta, contextual e confirmada por uma consequência observável.
+
+## Eco: comportamento legível
+
+A Eco observa principalmente **rotas usadas, ruído produzido e hábitos repetidos**. A adaptação deve ser apresentada como uma tendência percebida, não como um sorteio arbitrário:
+
+- repetição de uma rota pode gerar sons, interrupções, presença ou sinais ambientais naquela direção;
+- corrida e outras fontes de ruído podem atrair atenção; agachar reduz a exposição, sem torná-la nula;
+- rádio, reverberação, mudanças de iluminação, portas, silhuetas e pausas no ambiente antecipam risco;
+- a Eco deve oferecer margem de reação: o jogador pode ouvir, interpretar, esconder-se, usar uma isca ou escolher a rota alternativa;
+- falhas devem permitir reconstruir a causa a partir de sinais, evitando punição sem leitura;
+- regras internas podem ser calibradas durante o teste, mas porcentagens e indicadores invisíveis não são apresentados ao jogador.
+
+## Controles obrigatórios
 
 | Ação | Controle |
 |---|---|
-| Mover | WASD ou setas |
-| Correr | Shift |
-| Agachar | Q |
-| Interação universal | E, toque ou segurar conforme a ação |
-| Lanterna / rádio | L / R |
-| Inventário | 1–5 |
-| Pausa | Esc |
+| Mover | **WASD / setas** |
+| Correr | **Shift** |
+| Agachar | **Q** |
+| Interação universal | **E** — toque ou segurar conforme a ação |
+| Alternar lanterna/rádio | **L / R** |
+| Inventário | **1–5** |
+| Pausa | **Esc** |
 
-F/V/K/C não devem aparecer nos mapas de controle, prompts ou “Como Jogar”.
+Os mapas e prompts devem excluir **F, V, K e C**. Nenhuma ação da demo deve depender dessas teclas.
 
-## Hipóteses para playtest
+## Inclusões e exclusões de design
 
-1. A Eco parece ameaçadora e justa sem marcadores de posição.
-2. Jogadores percebem diferença entre investigação de ruído e perseguição visual.
-3. O blockout preserva conexões reais, loops e rota de retorno; o conector G1→Praça é confirmado ou removido.
-4. O protótipo de 10–15 minutos com um gerador comunica um ciclo completo; no playtest humano da futura versão de três geradores, medir a duração real e compará-la com a hipótese 20–30 min e com os 50–90 min do GDD.
+**Incluído:** horror psicológico, stealth em primeira pessoa, metrô sem energia, leitura por áudio/rádio/ambiente, gestão de ruído, agachamento, armários, relógio como informação, iscas sonoras, rotas alternativas, Eco adaptativa e encerramento claro.
+
+**Excluído do compromisso atual:** conteúdo não aprovado, sistemas paralelos que desviem do objetivo macro, regras expostas em porcentagens, aleatoriedade sem pista, expansão integral da planta, múltiplas campanhas, múltiplos finais e qualquer controle fora da lista obrigatória.

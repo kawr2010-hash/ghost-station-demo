@@ -1,58 +1,29 @@
-# Arquitetura técnica e comunicação da Eco
+# Baseline técnica e leitura da Eco
 
-## Estado atual e direção técnica
+## Stack existente — preservar
 
-Existe uma baseline web jogável em **Three.js, TypeScript e Vite**, preservada em `baseline-web/`, com save local por `localStorage`. Esta especificação é uma proposta arquitetural, não descreve o código atual nem aprova migração. Um dossiê anterior prevê **Godot 4.7/GDScript**, mas não há build jogável em Godot; não alterar código ou engine antes do playtest humano da baseline e da comparação de design com o GDD/planta.
+A baseline informada pela equipe é **Three.js + TypeScript + Vite**, com Web Audio, movimento, colisão, navegação em grade/A*, missões/checkpoints, puzzles, iluminação/áudio e Eco. Não migrar para Godot nem criar um protótipo paralelo. Este documento registra contexto para planejamento; não é auditoria linha a linha nem autorização para alterar scripts.
 
-### Módulos conceituais para eventual implementação
+O próximo trabalho é observar partidas humanas dentro dessa base, mantendo a pasta original intacta. A topologia atualmente mais longitudinal que a planta é uma diferença de escopo/design, não bug presumido. Qualquer modificação futura depende de decisão de escopo e verificação reproduzível.
 
-| Módulo | Responsabilidade | Teste mínimo |
-|---|---|---|
-| `RoomGraph` | Salas, conexões, custo/risco de rotas e caminho navegável. | Todas as áreas da Demo conectadas conforme o grafo aprovado. |
-| `NoiseBus` | Publicar eventos de ruído com origem, intensidade e tempo. | Correr, interagir e ativar gerador produzem eventos distintos e reproduzíveis. |
-| `PlayerController` | Movimento, correr, agachar, lanterna/rádio e interação universal. | Controles correspondem ao mapa e aos prompts; sem ações duplicadas. |
-| `EcoController` | Estados determinísticos, memória simples por sala e escolha do destino. | Repetir o mesmo seed e eventos produz transições reproduzíveis. |
-| `EnergyProgress` | Progressão da estação pelos geradores segundo o GDD; escopo formal da Demo: três geradores, enquanto o protótipo interno usa um. | Cada gerador conta uma vez, qualquer ordem; estado 0/3–3/3; energia e saída sudoeste em 3/3; sem exigir Sala dos Sistemas. |
-| `ExitGate` | Condição de conclusão, final e retorno ao menu. | Saída bloqueada antes do objetivo e aberta após ele; sem softlock. |
-| `CueDirector` | Coordenar som, luz e sinais do relógio para estados da Eco. | O jogador consegue inferir o estado sem ler variável/debug. |
+### Verificação automatizada recebida
 
-Usar sinais/eventos em vez de referências rígidas entre cenas sempre que isso facilitar testes. A organização final das pastas depende da engine escolhida após os gates; não criar scaffold de código agora.
+Em Chromium 151 com WebGL2 ativo, a build abriu; título e movimento W funcionaram, sem erro JavaScript fatal. O autopiloto chegou aos créditos em 5min55s após três geradores, três consolas, perseguições e extração: 6 mortes, 7 perseguições e um travamento breve; não houve softlock reportado nem uso de botão de desencravar. Uma chamada do Amplitude retornou 403 sem bloquear o jogo. Os ~2,7 FPS em 800×450 foram medidos em SwiftShader/software e não servem como benchmark de GPU física. Isso comprova percurso automatizado, não duração de primeira partida ou clareza para iniciantes.
 
-## Máquina de estados mínima
+## Diferença de design da IA a observar
 
-1. **Patrulha/espera:** busca informação no grafo e reage às passagens recentes.
-2. **Investigar ruído:** vai até a origem de um som sem iniciar perseguição se não houve contato visual.
-3. **Perseguir:** contato visual válido interrompe a investigação e inicia perseguição.
-4. **Buscar:** após perder a linha de visão, verifica o setor e possíveis esconderijos.
-5. **Resfriar/retomar:** sem estímulo visual ou sonoro por aproximadamente 25 segundos, a pressão local cai e a Eco volta à busca geral.
+| Aspecto | Baseline informada | Intenção do GDD | Tratamento agora |
+|---|---|---|---|
+| Percepção/decisão | Awareness visual e emboscada após três entradas na mesma zona em 45 s. | Confiança probabilística por setor, patamar de 85% e resfriamento de ~25 s sem estímulos. | Diferença de design para avaliar, não bug presumido nem correção autorizada. |
+| Memória | Regra discreta e temporal por zona. | Acúmulo de confiança e antecipação de rota. | Observar se o jogador percebe causa/consequência e se a pressão é justa. |
+| Extensão futura | Sistemas atuais já têm comportamento implementado. | Confiança pode direcionar investigação por setor. | Só considerar após evidência; sem teleporte, onisciência ou posição exata no HUD. |
 
-A memória pode começar simples e determinística: contagem/recência de passagem por setor, limiar interno de pressão e desempate estável com seed. O conceito do GDD de terceira passagem e interceptação da quarta pode entrar como uma regra pequena e testável; se ficar difícil de comunicar ou depurar, deve ser adiado. O valor de 85% é estado interno, não uma barra exibida ao jogador.
+A Eco deve agir como **predadora, não guia**. A leitura vem de som, movimento e consequências ambientais. Não exibir posição exata, estado interno ou barra numérica de probabilidade.
 
-A baseline atual, segundo os achados reportados, usa awareness visual contínua para chase, emboscada após três entradas na mesma zona em 45 s e busca perto de 6 s. O GDD propõe confiança por setor e resfriamento próximo de 25 s sem estímulos. Separar a detecção imediata da confiança usada para investigar/varrer/interceptar; este gap de design não é bug automaticamente. Na proposta, ruído sem visão inicia investigação, perseguição exige percepção real, e a Eco não teleporta nem atravessa obstáculos.
+## Acessibilidade sem rastreamento
 
-## Como ensinar a Eco sem explicar demais
+Captions podem identificar tipo/intensidade do evento (passos, ruído de busca, atividade que diminui), sem coordenadas nem um marcador de onde a Eco está. Incluir alternativa visual para sinais essenciais, mas preservar incerteza tática. Testar se quem não ouve o áudio consegue interpretar a situação sem receber posição/estado exatos.
 
-| O que acontece | Sinal principal | Confirmação secundária |
-|---|---|---|
-| Aproximação | passos/ruído direcional que aumenta com proximidade | oscilação breve de luz ou sinal do rádio |
-| Investigação/busca | padrão sonoro de varredura com pausas e mudança de direção | luz/sombra denuncia que a Eco está examinando o setor |
-| Resfriamento | som perde intensidade ao longo do tempo | relógio dá uma referência consistente para a janela de ~25s |
-| Perseguição | mudança inequívoca no padrão/ritmo de som | a Eco mantém detecção durante o deslocamento, como no GDD |
+## Controles a verificar
 
-Esses sinais precisam continuar audíveis/visíveis **enquanto o jogador está escondido**. O relógio não deve entregar coordenadas; deve permitir estimar a janela. Usar a mesma gramática de sinais em cada teste, sem mudar arbitrariamente volume, cor ou duração. A Eco é predadora, não guia: sem setas, barras numéricas, marcadores de posição ou alertas persistentes de estado oculto.
-
-## Rádio, lanterna e controles
-
-- **L:** alternar a lanterna; iluminar o caminho deve ajudar a perceber infraestrutura e cobertura. O custo/risco de ser visto pela Eco precisa ser testado em greybox, antes de fechar arte.
-- **R:** sugestão de escopo: rádio como leitura imperfeita de proximidade/direção por interferência, sem mapa e sem posição exata. Não dar ao rádio múltiplas funções concorrentes nesta Demo.
-- **E:** interação universal; toque para ação imediata e manter pressionado somente onde uma ação contínua exigir isso. O prompt deve indicar qual dos dois comportamentos vale.
-- **Q:** agachar; **Shift:** correr; **WASD/setas:** movimento; **1–5:** inventário; **Esc:** pausa.
-- Não usar **F, V, K ou C** em mapas, prompts ou tutoriais. Revalidar todos os textos de controle antes do build público.
-
-## Instrumentação somente de desenvolvimento
-
-Uma camada de debug interna deve mostrar estado da Eco, alvo, contagem de passagens, eventos de ruído e timers. Ela ajuda a diagnosticar bugs e testar 10 execuções com seed fixa; não deve aparecer na build pública. Registrar dados localmente e de forma simples, sem telemetria externa nesta fase.
-
-## CI e builds
-
-Depois de uma decisão de engine e de o escopo passar pelos gates, configurar CI para executar testes lógicos e gerar/verificar uma build da plataforma escolhida. A baseline web já tem comandos de build/teste, mas a suíte atual termina com `EMFILE` no watcher de preview; não declarar gate técnico limpo até a execução completar sem erro. Não fingir pipeline de Steam nem migração antes de existir build validada.
+A configuração aprovada é WASD/setas; Shift; Q; E universal; L/R; 1–5; Esc. Excluir F/V/K/C de mapas, prompts e tutoriais. O update recente de controles afirma que foram removidos, mas relatórios antigos ainda os citam; auditar bindings/telas na baseline antes de afirmar que a atualização está completa.

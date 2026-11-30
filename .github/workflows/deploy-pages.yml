@@ -1,0 +1,62 @@
+name: Deploy Ghost Station to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.18.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: baseline/threejs-before-demo-review/pnpm-lock.yaml
+
+      - name: Install locked dependencies
+        working-directory: baseline/threejs-before-demo-review
+        run: pnpm install --frozen-lockfile
+
+      - name: Build static source output
+        working-directory: baseline/threejs-before-demo-review
+        run: pnpm run manus:build-source
+
+      - name: Prepare Pages artifact
+        run: touch baseline/threejs-before-demo-review/dist/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload only the game build
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: baseline/threejs-before-demo-review/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

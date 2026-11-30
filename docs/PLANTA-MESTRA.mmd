@@ -1,0 +1,30 @@
+flowchart TB
+  subgraph Norte[ALA NORTE]
+    gen2[Gerador 2] --- servidores[Servidores]
+    servidores --- plataforma[Plataforma dos Trens]
+    plataforma --- sistemas[Sala dos Sistemas]
+    sistemas --- armazem[Armazém]
+  end
+
+  subgraph Centro[NÚCLEO CENTRAL]
+    espera[Sala de Espera] --- bilheteria[Bilheteria]
+    bilheteria --- lojas[Lojinhas de Itens e Comércio]
+    lojas --- praca[Praça de Alimentação]
+    praca --- seguranca[Segurança]
+    seguranca --- ventilacao[Ventilação]
+  end
+
+  saida((SAÍDA)) --- espera
+  servidores --- espera
+  praca --- servico[Sala de Serviço 1]
+  servico --- gen3[Gerador 3]
+  gen3 --- bilheteria
+  servico --- som[Sala de Som]
+  som --- gen1[Gerador 1]
+  ventilacao --- gen1
+  sistemas --- seguranca
+
+  classDef gerador fill:#693b24,stroke:#e8a45d,color:#fff
+  classDef risco fill:#3c2533,stroke:#dc7381,color:#fff
+  class gen1,gen2,gen3 gerador
+  class seguranca,ventilacao risco
