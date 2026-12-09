@@ -7,12 +7,15 @@ A Demo pública vem **depois** do teste interno. Ela deve apresentar uma experi�
 - A Demo terá **três geradores em qualquer ordem e fuga pelo sudoeste via Sala de Espera após 3/3**, conforme decisão formal de Direção e Produção.
 - **Sala dos Sistemas e os três consoles são opcionais**; não podem bloquear a fuga. A baseline atual exige `systemsDistributionComplete`, discrepância de fluxo confirmada, não bug; a correção será isolada em branch futura do CTO, depois da sincronização, e não entra na publicação corrente.
 - **20–30 minutos é uma hipótese**, não compromisso público; medir em playtest humano e resolver a divergência com os 50–90 minutos do GDD a partir dos dados das primeiras partidas ([registro e gate](GATE-CONTAGEM-GERADORES.md)).
+- O mapa físico da Demo usa como base a **planta-mestre grande desenhada à mão**, não um laboratório de uma sala. **Bilheteria e Armazém existem fisicamente, mas ficam trancados e inacessíveis; a chave não está disponível na Demo.**
+- A única nova conexão aprovada é **Praça de Alimentação–Plataforma dos Trens**; nenhuma área selada ou outra conexão está autorizada a abrir por inferência. Cada sala, exceto a Saída, precisa de duas entradas físicas confirmadas, contadas separadamente da acessibilidade. O Armazém tem **1 entrada física confirmada e 0 acessíveis**; a possível segunda abertura norte está pendente de revisão visual, não conta e deixa o requisito sem solução para essa sala.
+- A planta original não confirma **Servidores–Bilheteria**; não contar nem implementar essa ligação sem nova evidência visual clara. A revisão da topologia permanece pendente.
 - Uma rota alternativa real, com custo/risco diferente, além da rota principal.
 - A Eco aprende hábitos, mas som, rádio e ambiente dão pistas consistentes.
 - Um final claro: o jogador entende que concluiu a missão da Demo e vê uma última consequência narrativa.
 - A Planta-Mestre inteira permanece como base de expansão, mas os setores não necessários podem ficar fechados nesta versão.
 
-O protótipo interno de 10–15 minutos usa **um gerador**. A anotação visual mais recente contém uma nota antiga de “1 ou 3” que foi supersedida pela decisão formal; a ligação direta **Gerador 1→Praça** continua nova/hipotética e precisa ser validada no greybox contra a planta original. A revisão de design e as ideias priorizadas são insumos do Lead Game Designer, não um corte aprovado.
+O protótipo interno de 10–15 minutos usa **um gerador**. A anotação visual mais recente contém uma nota antiga de “1 ou 3” que foi supersedida pela decisão formal. A ligação direta **Gerador 1→Praça não está confirmada pela planta e não está aprovada**; não a contar nem implementar sem evidência visual clara e nova aprovação explícita. A revisão de design e as ideias priorizadas são insumos do Lead Game Designer, não um corte aprovado. A única nova conexão aprovada segue sendo Praça–Plataforma.
 
 ## Portões de desenvolvimento
 

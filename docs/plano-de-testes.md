@@ -98,8 +98,8 @@ Executar estes casos na fatia interna e em uma cópia/branch isolada, antes de p
 
 | ID | Verificação executável | Esperado |
 |---|---|---|
-| MAP-01 | Diante de ameaça no miolo, tentar contornar pela ala leste (Segurança, Ventilação e Armazém) ou rota equivalente indicada pela planta. | Existe uma rota alternativa real, navegável e útil, com custo/risco próprio; ela não é apenas um beco sem saída decorado. |
-| MAP-02 | Comparar a rota principal e a alternativa após um gerador gerar ruído; testar no greybox a ligação Gerador 1→Praça indicada na anotação. | O jogador entende quando vale mudar de rota; a ligação nova/hipotética só entra no grafo oficial se for confirmada contra a planta original e navegável no greybox. |
+| MAP-01 | Diante de ameaça no miolo, testar uma rota alternativa usando apenas ligações confirmadas pela planta e aprovadas para a Demo. Manter o Armazém fechado e fora do percurso acessível. | A rota alternativa é real, navegável e útil, com custo/risco próprio, sem atravessar o Armazém trancado nem depender de uma conexão inferida. |
+| MAP-02 | Comparar a rota principal e a alternativa após um gerador gerar ruído, usando somente conexões confirmadas pela planta e as decisões aprovadas para a Demo. | O jogador entende quando vale mudar de rota. A ligação Gerador 1→Praça da anotação antiga não é contada nem implementada; a única nova conexão aprovada é Praça–Plataforma. |
 | MAP-03 | Testar cada porta trancada e corredor sem saída em exploração e durante fuga. | O bloqueio é visual/sonoramente legível, não parece falha de interação e não fecha a única saída sem aviso suficiente. |
 | MAP-04 | Entrar deliberadamente em um ramal bloqueado e retornar. | O jogador consegue reconhecer o erro, retornar sem ficar preso e atualizar sua leitura do mapa. |
 | MAP-05 | Chegar à saída por uma rota alternativa depois de concluir objetivos. | A saída e seus prompts não dependem de uma ordem não comunicada; a rota alternativa não quebra o gatilho do final. |

@@ -2,6 +2,15 @@
 
 Este registro separa evidência da build web existente de recomendações e verificações ainda pendentes. O código da baseline foi preservado sem alterações nesta preparação. A planta original é o mapa-mestre; a anotação visual mais recente é uma **proposta de blockout**, não a topologia implementada nem o mapa final.
 
+## Estado da decisão de mapa da Demo — documentação, não implementação
+
+- A decisão de design usa como base física da Demo a planta-mestre grande desenhada à mão; Bilheteria e Armazém devem existir no layout, mas ficam trancados e inacessíveis porque a chave não está disponível nesta Demo.
+- A única nova conexão aprovada é Praça de Alimentação–Plataforma dos Trens. Cada sala, exceto a Saída, precisa de no mínimo duas entradas físicas confirmadas; isso é contado separadamente do acesso jogável. O Armazém tem **1 entrada física confirmada e 0 acessíveis**. A possível segunda abertura norte está pendente de revisão visual e não conta; o requisito permanece sem solução para essa sala, sem destino ou ligação presumidos.
+- A planta original não confirma **Servidores–Bilheteria**; não contar nem implementar essa ligação sem nova evidência visual clara. A revisão da topologia permanece pendente até resolver esse ponto.
+- Isso é uma decisão documental de escopo, específica da Demo — não uma alteração do GDD canônico ou da planta original. O arquivo original da planta e o código da baseline permanecem sem alteração; a build existente ainda tem o layout diferente descrito neste registro. Esta atualização não executa merge nem aciona publicação/deploy.
+
+Veja [Decisões de escopo](decisoes-e-escopo.md), [Escopo e mapa](escopo-e-mapa.md) e [Planta-mestre](PLANTA-MESTRA.md).
+
 ## Checks técnicos da baseline
 
 - O projeto de código presente é uma demo jogável para navegador, feita com **Three.js, TypeScript e Vite**; salvar progresso/ajustes usa `localStorage`.
@@ -63,4 +72,4 @@ Após 3/3 geradores, a Demo deve liberar a fuga sudoeste pela Sala de Espera; Sa
 
 ## Escopo completo versus primeira Demo
 
-O GDD e a decisão formal de Direção/Produção preveem três geradores em alas distintas, ativáveis em qualquer ordem e contados uma vez cada; 0/3–3/3 restaura energia e libera a fuga sudoeste pela Sala de Espera. Sistemas e consoles são opcionais, conforme decisão aprovada; a condição atual `systemsDistributionComplete` será corrigida somente em branch separada do CTO, depois da sincronização da baseline. O protótipo interno usa um gerador. A duração de 20–30 min é hipótese a medir em partidas humanas, não promessa; a referência ampliada do GDD é 50–90 min e sessões acima de 2 h são alerta. Resolver a divergência com os dados das primeiras partidas. A ligação direta Gerador 1→Praça da anotação continua hipotética e deve ser validada no greybox. A [revisão de design](revisao-de-design.md) e as [ideias priorizadas](ideias-priorizadas.md) são insumos; o registro formal prevalece sobre propostas anteriores conflitantes.
+O GDD e a decisão formal de Direção/Produção preveem três geradores em alas distintas, ativáveis em qualquer ordem e contados uma vez cada; 0/3–3/3 restaura energia e libera a fuga sudoeste pela Sala de Espera. Sistemas e consoles são opcionais, conforme decisão aprovada; a condição atual `systemsDistributionComplete` será corrigida somente em branch separada do CTO, depois da sincronização da baseline. O protótipo interno usa um gerador. A duração de 20–30 min é hipótese a medir em partidas humanas, não promessa; a referência ampliada do GDD é 50–90 min e sessões acima de 2 h são alerta. Resolver a divergência com os dados das primeiras partidas. A ligação direta Gerador 1→Praça da anotação antiga não está confirmada pela planta nem aprovada; não a contar nem implementar. A única nova conexão aprovada é Praça–Plataforma. A [revisão de design](revisao-de-design.md) e as [ideias priorizadas](ideias-priorizadas.md) são insumos; o registro formal prevalece sobre propostas anteriores conflitantes.

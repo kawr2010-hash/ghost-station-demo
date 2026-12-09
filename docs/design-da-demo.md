@@ -21,7 +21,7 @@ Um survival horror psicológico e stealth em primeira pessoa, ambientado em um m
 - O protótipo interno de 10–15 minutos usa **um gerador como candidato** para testar o ciclo, não como escopo da Demo pública.
 - A Demo pública para Steam inclui os **três geradores**, em qualquer ordem, e fuga sudoeste após 3/3.
 - Os **20–30 minutos são uma hipótese de playtest humano**, não uma duração validada ou promessa; cronometrar as primeiras partidas antes de congelar o corte.
-- A planta completa é o **mapa-mestre** para expansões, não um compromisso de conteúdo da demo.
+- A planta completa é o **mapa-mestre físico** da Demo e de expansões, não um compromisso de acesso irrestrito a todas as áreas. Bilheteria e Armazém existem fisicamente, mas permanecem trancados e sem chave na Demo; só a ligação nova Praça–Plataforma está aprovada. As regras de acesso e entradas são específicas da Demo e estão detalhadas em [Decisões de escopo](decisoes-e-escopo.md#decisões-fixas-da-demo--mapa-entradas-e-acessibilidade); não alteram o GDD canônico ou o desenho original.
 - Controles e nomenclatura seguem a seção própria deste documento.
 
 ### Hipóteses a testar
@@ -90,10 +90,10 @@ A planta completa organiza futuras expansões e serve como referência espacial;
 - **Sul — Sala de Serviço 1:** origem candidata para a fatia inicial e orientação.
 - **Centro — Bilheteria, Lojinhas e Praça de Alimentação:** nó de leitura e decisão entre caminhos.
 - **Noroeste — Gerador 2, Servidores e Plataforma dos Trens:** uma das alas de objetivo e ligação à estação.
-- **Leste — Segurança, Ventilação e Armazém:** espaços de circulação, escuta e rota alternativa.
+- **Leste — Segurança, Ventilação e Armazém:** Segurança e Ventilação podem compor o espaço de circulação; o Armazém existe fisicamente, mas fica trancado e inacessível na Demo. Tem 1 entrada física confirmada e 0 acessíveis; a possível segunda abertura norte segue pendente de revisão e não conta.
 - **Sudeste — Gerador 1 e Sala de Som:** uma das alas de objetivo e possível referência para pistas/isca.
 - **Sudoeste — Gerador 3, Sala de Espera e Saída:** ala do terceiro objetivo e destino de fuga após 3/3.
-- A ligação direta **Gerador 1→Praça** da anotação visual é nova/hipotética; validar no greybox antes de adotá-la.
+- A ligação direta **Gerador 1→Praça** da anotação antiga não é confirmada pela planta e não está aprovada; não contar nem implementar sem evidência visual clara e nova aprovação explícita. A única nova conexão aprovada é Praça–Plataforma.
 
 ## Onboarding diegético
 

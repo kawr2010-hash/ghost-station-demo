@@ -4,6 +4,17 @@
 
 A promessa central é sobreviver a uma Eco que aprende padrões, usando leitura do espaço, gestão de ruído e escolha de rota — não reflexos rápidos nem sustos arbitrários.
 
+## Decisões fixas da Demo — mapa, entradas e acessibilidade
+
+Estas são restrições de escopo da Demo. Não reescrevem nem substituem o GDD original, e não alteram a imagem da planta desenhada pelo criador. O GDD continua sendo a referência canônica para o design geral; estas decisões governam somente o corte e o estado de acesso da Demo.
+
+- A base física da Demo é a **planta-mestre grande desenhada à mão**, não um laboratório de uma sala. Áreas podem estar seladas, mas não se deve substituir a topologia-mestre por um mapa linear.
+- **Bilheteria e Armazém existem fisicamente** no mapa da Demo, mas permanecem trancados e inacessíveis: a chave necessária não está disponível nesta Demo.
+- A única **nova conexão** aprovada é **Praça de Alimentação–Plataforma dos Trens**. Não abrir áreas seladas, nem inferir, adicionar ou presumir outras conexões com base em proximidade, rótulos ou esquemas antigos; relações existentes só podem ser tratadas como existentes quando confirmadas pela planta original.
+- A planta original **não confirma Servidores–Bilheteria**. Não contar essa ligação como existente nem implementá-la sem nova evidência visual clara. A revisão da topologia permanece pendente enquanto esse ponto não for resolvido.
+- Cada sala física, **exceto a Saída**, deve ter no mínimo **duas entradas físicas**. Uma entrada é uma porta/abertura física distinta para dentro da sala. Contagem de portas e acessibilidade de jogo são critérios separados: uma porta trancada continua sendo entrada física, mas não torna a sala acessível; uma abertura inferida não conta como porta confirmada.
+- Se o desenho original parecer mostrar menos de duas entradas, ou se a abertura for ambígua, registrar a sala para revisão. Não inventar conexão, destino ou porta para cumprir a regra. O **Armazém tem 1 entrada física confirmada e 0 entradas acessíveis** na Demo; a possível segunda abertura norte está pendente de revisão visual e não conta. O mínimo de duas entradas permanece não resolvido para essa sala, sem atribuir destino nem acrescentar conexão.
+
 ## Fases e gates
 
 1. **Protótipo interno (10–15 min):** testar se o jogador entende o objetivo, lê as pistas da Eco, aprende o custo do ruído e consegue usar ao menos uma alternativa tática. O protótipo não precisa de acabamento visual avançado.
@@ -18,7 +29,7 @@ A promessa central é sobreviver a uma Eco que aprende padrões, usando leitura 
 - Corrida gera risco sonoro; furtividade e esconderijos servem como contrajogo, não como invulnerabilidade.
 - A Demo pública tem três geradores e fuga sudoeste; o protótipo interno de 10–15 minutos testa um gerador.
 - A duração pública de 20–30 minutos é uma hipótese a validar com playtest humano, não uma promessa; manter registrada a divergência com a faixa de 50–90 minutos do GDD.
-- A ligação Gerador 1→Praça da anotação visual é nova/hipotética e precisa ser validada no greybox; a planta original prevalece como mapa-mestre.
+- A ligação direta Gerador 1→Praça da anotação visual **não está confirmada pela planta nem aprovada**. Não a contar nem implementar; a antiga anotação é material de proposta, não autorização. A única nova conexão atualmente aprovada é Praça–Plataforma.
 - O mapa prioriza loops, marcos visuais e pelo menos um desvio que contorne a rota central sob risco.
 
 ## Decisão formal de fluxo — após sincronização da baseline

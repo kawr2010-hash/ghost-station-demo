@@ -6,9 +6,9 @@
 
 ## O que a proposta ilustra
 
-O recorte compacto parte da Sala de Serviço, apresenta a Sala de Som/Gerador 1 como objetivo candidato, oferece uma bifurcação entre a Praça (atalho mais exposto) e Ventilação/Segurança (contorno mais coberto), e termina na Sala de Espera/Saída. A Plataforma aparece como silhueta visual fechada. Esta imagem ilustra uma proposta curta de blockout, não o mapa completo da Demo pública de três geradores.
+O recorte compacto parte da Sala de Serviço, apresenta a Sala de Som/Gerador 1 como objetivo candidato e sugere uma bifurcação visual entre a Praça e Ventilação/Segurança, terminando na Sala de Espera/Saída. A Plataforma aparece como silhueta visual fechada. Isso é somente um estudo de blockout não aprovado: as bifurcações desenhadas não confirmam conexões físicas nem podem ser implementadas por inferência; a imagem também não representa o mapa completo da Demo pública de três geradores.
 
-A ligação direta **Gerador 1 → Praça** desenhada nesta proposta não consta da planta original e precisa ser validada por Level Design antes de ser usada. Se a conexão não puder ser justificada pela topologia original, redesenhar o desvio com conexões que existam na planta — não alterar a planta silenciosamente.
+A ligação direta **Gerador 1 → Praça** desenhada nesta proposta não consta da planta original e **não está aprovada**. Não a contar, testar como rota implementada ou adicionar ao blockout sem evidência visual clara e nova aprovação explícita. Este estudo visual é material histórico de proposta, não autorização para alterar a topologia; a única nova conexão atualmente aprovada é Praça–Plataforma.
 
 ## Decisões formais e pontos de blockout ainda abertos
 

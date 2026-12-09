@@ -36,7 +36,7 @@ Fazer playtests sem explicação externa para medir tempo real, entendimento do 
 
 1. Fazer playtests humanos sem explicação externa, medindo tempo real, entendimento do objetivo e das pistas da Eco, escolhas de rota, mortes, travamentos e conclusão. Usar esses dados para avaliar a hipótese de 20–30 minutos diante da faixa de 50–90 minutos do GDD; isso não reabre automaticamente a contagem formal de geradores.
 2. Comparar a topologia e o fluxo da baseline com o GDD original e a planta original. A Demo já está definida com três geradores; a comparação valida a implementação, a rota e a extração, não reabre a decisão formal sem nova decisão da Direção/Produção.
-3. Validar no greybox a ligação direta **Gerador 1→Praça** da anotação visual revisada: é nova/hipotética e não está confirmada pela planta original.
+3. Não contar nem implementar a ligação direta **Gerador 1→Praça** da anotação antiga: a planta original não a confirma e ela não está aprovada. Só nova evidência visual clara e aprovação explícita poderiam reabrir essa hipótese; por ora, a única nova conexão aprovada é Praça–Plataforma.
 4. Reproduzir e investigar a ocorrência automatizada de personagem travado; confirmar colisões, pathfinding, retorno e recuperação. Antes da Demo, exigir zero softlocks reproduzíveis e 100% dos bugs bloqueadores/altos corrigidos.
 5. Só então revisar a duração, o recorte jogável e os textos de publicação. A publicação depende de build candidata, QA e fluxo Steamworks; nenhum build Steam está pronto ou enviado.
 

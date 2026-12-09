@@ -9,8 +9,8 @@ Validar, em uma sessão curta, se o jogador entende e se diverte com o núcleo d
 - Início na **Sala de Serviço 1**.
 - Uma meta principal de energia e fuga com **um gerador**. Gerador 1 é uma localização candidata, a confirmar no greybox; o escopo de um gerador para o protótipo interno está decidido.
 - Fluxo de teste proposto: **Serviço → gerador único → saída de teste**, com Gerador 1/Sala de Som como opção de localização a validar contra a planta e a baseline.
-- A Praça e o contorno por Segurança/Ventilação são alternativas de rota a validar no blockout, não conexões finais aprovadas.
-- A ligação direta **Gerador 1→Praça** é nova/hipotética e não está estabelecida pela planta original; validar conectividade e retorno no greybox antes de usá-la.
+- A Praça e os setores Segurança/Ventilação podem orientar a seleção da fatia, mas sua proximidade ou papel de rota não aprova conexões físicas. Não presumir nem adicionar ligações ausentes da planta; a única nova conexão aprovada é Praça–Plataforma.
+- A ligação direta **Gerador 1→Praça** da anotação antiga não está confirmada pela planta nem aprovada; não contar nem implementá-la. A única nova conexão aprovada é Praça–Plataforma; qualquer outra exige evidência visual clara e nova aprovação explícita.
 - Depois de religar a energia, disparar uma mudança clara de estado da Eco e permitir uma retirada curta até a saída de teste. A Demo pública tem três geradores e fuga sudoeste; não extrapolar sua duração a partir deste protótipo interno.
 - Colocação de itens fixa durante os testes iniciais, para que sessões diferentes comparem o mesmo balanceamento. Randomização fica para depois que o loop estiver claro.
 

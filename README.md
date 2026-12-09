@@ -50,3 +50,9 @@ Esses resultados são testes automatizados, não um playtest humano. Ainda é ne
 ## Publicação e baseline
 
 A demo é hospedada como arquivos estáticos no Cloudflare Pages. O workflow opcional de GitHub Pages permanece no repositório, mas essa hospedagem não está habilitada. O repositório é público e a publicação não contratou um plano pago; a disponibilidade gratuita por seis meses não é garantida. A baseline de desenvolvimento original foi preservada separadamente da cópia de trabalho.
+
+## Decisão de mapa da Demo
+
+O mapa de design da Demo usa a planta-mestre grande desenhada à mão, não um laboratório de uma sala. Bilheteria e Armazém existem fisicamente, mas permanecem trancados e sem chave disponível; a única nova conexão aprovada é Praça de Alimentação–Plataforma dos Trens. O Armazém tem 1 entrada física confirmada e 0 acessíveis; a possível segunda abertura norte segue em revisão visual, não conta, e o requisito de duas entradas permanece sem solução. Este é um registro de design: não significa que a baseline jogável tenha sido atualizada. Consulte [a decisão fixa](docs/decisoes-e-escopo.md#decisões-fixas-da-demo--mapa-entradas-e-acessibilidade), [a planta-mestre](docs/PLANTA-MESTRA.md) e [o estado da baseline](docs/ESTADO-BASELINE.md).
+
+A planta original também não confirma a conexão Servidores–Bilheteria; ela não deve ser contada nem implementada sem confirmação visual clara, e a revisão da topologia permanece pendente.

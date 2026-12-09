@@ -43,7 +43,7 @@ Direção de áudio/acessibilidade proposta: música cede aos efeitos críticos;
 
 ## Blockout
 
-O estudo visual em [`blockout-proposto.md`](blockout-proposto.md) é uma proposta não aprovada. A rota compacta ilustra um gerador e bifurcação Praça versus Ventilação/Segurança, mas a ligação direta Gerador 1→Praça não aparece na planta original e precisa de validação. A arte não substitui nem altera a planta original.
+O estudo visual em [`blockout-proposto.md`](blockout-proposto.md) é uma proposta não aprovada. A rota compacta ilustra um gerador e uma bifurcação conceitual entre Praça e Ventilação/Segurança, mas não confirma conexões físicas. A ligação direta Gerador 1→Praça não aparece na planta original e não está aprovada; não contar nem implementar sem evidência visual clara e nova aprovação explícita. A arte não substitui nem altera a planta original; a única nova conexão atualmente aprovada é Praça–Plataforma.
 
 ## Fontes no repositório
 

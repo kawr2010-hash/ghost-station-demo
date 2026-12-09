@@ -4,6 +4,14 @@
 
 A planta e o GDD são o **mapa-mestre/referência de design**; a baseline implementada tem um layout diferente. Não assumir que as salas ou conexões do desenho já existem no jogo. LD deve criar um overlay entre desenho, GDD e mapa jogável antes de fechar a rota.
 
+## Decisões fixas de mapa da Demo — não alteram o GDD canônico
+
+A Demo toma como base física a planta-mestre grande desenhada à mão, não um laboratório de uma sala. **Bilheteria e Armazém existem fisicamente, mas ficam trancados e inacessíveis porque a chave não está disponível na Demo.** A única nova conexão aprovada é Praça de Alimentação–Plataforma dos Trens; não se autorizam outras conexões, abertura de áreas seladas ou rotas inferidas. Essas regras são específicas do escopo da Demo e não reescrevem o GDD nem a imagem original. Veja [a decisão completa](decisoes-e-escopo.md#decisões-fixas-da-demo--mapa-entradas-e-acessibilidade) e [a planta-mestre](PLANTA-MESTRA.md).
+
+Cada sala física, exceto a Saída, deve possuir pelo menos duas entradas físicas confirmadas. Essa contagem é independente da acessibilidade: uma porta trancada conta como abertura física, mas não como acesso jogável. O Armazém tem **1 entrada física confirmada e 0 entradas acessíveis** na Demo. A possível segunda abertura norte está pendente de revisão visual e não conta; o mínimo de duas entradas permanece não resolvido, sem presumir destino ou adicionar ligação. Qualquer outro cômodo que pareça conflitar com o mínimo também deve ser sinalizado para revisão, não “corrigido” por uma conexão inventada.
+
+A planta original não confirma **Servidores–Bilheteria**. Não contar nem implementar essa ligação sem nova evidência visual clara; a revisão da topologia permanece pendente enquanto esse ponto não for resolvido.
+
 O GDD descreve a Sala de Serviço como origem; três geradores em alas distintas, ativáveis em qualquer ordem; Praça como nó central; Plataforma como marco/área aberta; e extração no sudoeste pela Sala de Espera depois de reativar os três. Decisão formal da Produção: a Sala dos Sistemas e os três consoles são opcionais.
 
 ## Protótipo interno — 10–15 min

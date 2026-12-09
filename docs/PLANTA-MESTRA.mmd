@@ -1,30 +1,12 @@
-flowchart TB
-  subgraph Norte[ALA NORTE]
-    gen2[Gerador 2] --- servidores[Servidores]
-    servidores --- plataforma[Plataforma dos Trens]
-    plataforma --- sistemas[Sala dos Sistemas]
-    sistemas --- armazem[Armazém]
-  end
+flowchart LR
+  bilheteria["Bilheteria<br/>presente fisicamente<br/>trancada · sem chave na Demo"]
+  armazem["Armazém<br/>presente · trancado<br/>1 entrada física confirmada<br/>0 acessível · 2ª norte em revisão"]
+  praca["Praça de Alimentação"]
+  plataforma["Plataforma dos Trens"]
 
-  subgraph Centro[NÚCLEO CENTRAL]
-    espera[Sala de Espera] --- bilheteria[Bilheteria]
-    bilheteria --- lojas[Lojinhas de Itens e Comércio]
-    lojas --- praca[Praça de Alimentação]
-    praca --- seguranca[Segurança]
-    seguranca --- ventilacao[Ventilação]
-  end
+  praca -. "única nova conexão aprovada" .-> plataforma
 
-  saida((SAÍDA)) --- espera
-  servidores --- espera
-  praca --- servico[Sala de Serviço 1]
-  servico --- gen3[Gerador 3]
-  gen3 --- bilheteria
-  servico --- som[Sala de Som]
-  som --- gen1[Gerador 1]
-  ventilacao --- gen1
-  sistemas --- seguranca
-
-  classDef gerador fill:#693b24,stroke:#e8a45d,color:#fff
-  classDef risco fill:#3c2533,stroke:#dc7381,color:#fff
-  class gen1,gen2,gen3 gerador
-  class seguranca,ventilacao risco
+  classDef locked fill:#4b4650,stroke:#d9a441,color:#fff
+  classDef review fill:#5c3030,stroke:#e36b6b,color:#fff
+  class bilheteria locked
+  class armazem review
